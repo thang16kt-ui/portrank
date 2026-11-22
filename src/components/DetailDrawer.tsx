@@ -100,7 +100,7 @@ function CostTable({ plan, r }: { plan: Plan; r: RankedOption }) {
       )}
       {plan.input.goodsValue > 0 && (
         <p className="mt-2 text-[11px] text-mute">
-          Giá hàng {usd(plan.input.goodsValue)} báo theo {plan.input.valueTerm} → quy đổi: tại xưởng ≈ {usd(o.value.exw)} · FOB ≈ {usd(o.value.fob)} · CIF ≈ {usd(o.value.cif)}.
+          Giá hàng {usd(plan.input.goodsValue)} {plan.input.priceIncludes ? (plan.input.priceIncludes.length ? 'đã gồm các khoản được đánh dấu' : 'chưa gồm chi phí logistics') : `báo theo ${plan.input.valueTerm}`} → quy đổi: tại xưởng ≈ {usd(o.value.exw)} · FOB ≈ {usd(o.value.fob)} · CIF ≈ {usd(o.value.cif)}.
         </p>
       )}
       <p className="mt-2 text-[10.5px] text-mute">Mọi con số gắn nhãn “Ước tính” lấy từ mô hình trong <code>src/config/pricing.ts</code> (±12%), không phải giá thị trường.</p>
@@ -119,7 +119,7 @@ function DutyPanel({ plan, r }: { plan: Plan; r: RankedOption }) {
   return (
     <div className="space-y-2.5 text-[12px]">
       <div className="rounded-lg border border-line bg-well p-2.5">
-        <div className="text-mute">Nước nhập khẩu: <b className="text-fg">{countryName(imp)}</b> · xuất xứ: <b className="text-fg">{countryName(exp)}</b> · HS: <b className="text-fg">{plan.input.hs || '—'}</b></div>
+        <div className="text-mute">Nước nhập khẩu: <b className="text-fg">{countryName(imp)}</b> · xuất xứ: <b className="text-fg">{exp === 'ZZ' ? 'Chưa rõ' : countryName(exp)}</b> · HS: <b className="text-fg">{plan.input.hs || '—'}</b></div>
         <div className="mt-1 text-mute">
           Trị giá tính thuế theo <b className="text-fg">{d.basis.basis}</b>{' '}
           <span className={`chip ${d.basis.verified ? 'chip-real' : 'chip-warn'}`}>{d.basis.verified ? 'Đã xác minh' : 'Chưa xác minh'}</span>{' '}
@@ -203,7 +203,7 @@ function DutyPanel({ plan, r }: { plan: Plan; r: RankedOption }) {
       <OtherTaxesBox country={imp} hs={plan.input.hs} />
       {ftas.length > 0 && (
         <p className="rounded bg-sky/10 px-2 py-1.5 text-[11.5px] text-cyan-100">
-          💡 {countryName(exp)} – {countryName(imp)} có thể áp dụng: <b>{ftas.join(', ')}</b>. Hãy kiểm tra thuế ưu đãi và điều kiện C/O (quy tắc xuất xứ) cho mã HS của bạn.
+          💡 {exp === 'ZZ' ? 'Chưa rõ' : countryName(exp)} – {countryName(imp)} có thể áp dụng: <b>{ftas.join(', ')}</b>. Hãy kiểm tra thuế ưu đãi và điều kiện C/O (quy tắc xuất xứ) cho mã HS của bạn.
         </p>
       )}
       <p className="text-[11px] text-mute italic">Số thuế là ước tính để lập kế hoạch; số chính thức do cơ quan hải quan xác định.</p>
@@ -588,7 +588,7 @@ function ResolutionBox({ plan }: { plan: Plan }) {
                   <td>{a.rateType === 'FTA' ? a.fta : 'MFN'}{chosen && a.id === chosen.id ? ' ← đang dùng' : ''}</td>
                   <td className="text-right">{a.dutyPct}%{a.specificDuty ? ` + ${a.specificDuty}` : ''}</td>
                   <td>{a.verified ? <span className="chip chip-real">đã xác minh</span> : <span className="chip chip-warn">chưa xác minh</span>}</td>
-                  <td className="text-right">{a.rateType === 'FTA' && <button className="text-sky underline" onClick={() => { setForm({ hasCo: true, fta: a.fta }); runPlan({ keepSelection: true }); }}>{form.hasCo && form.fta === a.fta ? 'đã chọn' : 'chọn'}</button>}</td>
+                  <td className="text-right">{a.rateType === 'FTA' && <button className="text-sky underline" onClick={() => { setForm({ hasCo: true, coStatus: 'yes', fta: a.fta }); runPlan({ keepSelection: true }); }}>{form.hasCo && form.fta === a.fta ? 'đã chọn' : 'chọn'}</button>}</td>
                 </tr>
               ))}
             </tbody>

@@ -30,6 +30,9 @@ export interface PlanInput {
   /** Giá trị hàng (USD) và Incoterm mà giá đó đang được báo */
   goodsValue: number;
   valueTerm: Incoterm;
+  priceIncludes?: number[];
+  namedDeliveryPlace?: string;
+  basicTaxesOnly?: boolean;
   hs: string;
   /** Số lượng để tính thuế tuyệt đối. 0 = CHƯA NHẬP (không lấy khối lượng cả bì / mặc định thay cho khối lượng tịnh) */
   dutyQty?: { units: number; netKg: number; liters: number };
@@ -193,13 +196,13 @@ export function finalize(
   let duty = computeDuty(importCountry, 0, 0, null, false);
   // PR-09: không thay khối lượng tịnh bằng khối lượng hàng / mặc định – thiếu thì báo cần nhập
   const qty = { units: input.dutyQty?.units ?? 0, netKg: input.dutyQty?.netKg ?? 0, liters: input.dutyQty?.liters ?? 0 };
-  const ctx: DutyContext = { ...setup.ctx, mode: setup.ctx.mode ?? input.mode };
+  const ctx: DutyContext = { ...setup.ctx, basicOnly: input.basicTaxesOnly, mode: setup.ctx.mode ?? input.mode };
   for (let k = 0; k < 8; k++) {
     const ins = hasValue ? P.insurance.rate * P.insurance.uplift * cif : 0;
     get(6).amount = ins;
     duty = domestic ? domesticDuty(importCountry) : computeDuty(importCountry, cif, fob, setup.entry, hasValue && hasHs, qty, ctx);
     get(8).amount = clearance + duty.total;
-    const sellerPart = items.reduce((s, it) => s + (it.amount ?? 0) * sellerShare(input.valueTerm, it.n), 0);
+    const sellerPart = items.reduce((s, it) => s + (it.amount ?? 0) * (input.priceIncludes ? Number(input.priceIncludes.includes(it.n)) : sellerShare(input.valueTerm, it.n)), 0);
     exw = Math.max(0, input.goodsValue - sellerPart);
     fob = exw + amt(1) + amt(2) + amt(3) + amt(4);
     cif = fob + amt(5) + amt(6);
@@ -210,6 +213,7 @@ export function finalize(
   i6.lines = hasValue ? [{ label: 'Phí bảo hiểm hàng hóa', amount: i6.amount }] : [];
   i8.lines = domestic ? [] : [{ label: 'Phí thông quan nhập khẩu', amount: clearance }];
   const missing: string[] = [];
+  if (!domestic && input.origin === 'ZZ') missing.push('Xuất xứ chưa rõ: mức thuế chỉ là tạm tính, chưa chốt ưu đãi và biện pháp áp dụng.');
   if (duty.status === 'ok') {
     const e = duty.entry!;
     i8.lines.push({ label: `Thuế nhập khẩu ${e.dutyPct}% × trị giá ${duty.basis.basis}`, amount: duty.adValorem });

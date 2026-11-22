@@ -68,6 +68,7 @@ export interface DutyResult {
 }
 
 export interface DutyContext {
+  basicOnly?: boolean;
   /** Ngày dự kiến tính thuế (YYYY-MM-DD) */
   date?: string;
   /** Phương thức vận chuyển vào nước nhập */
@@ -119,6 +120,15 @@ export function computeDuty(importCountry: string, cif: number, fob: number, ent
   const basis = customsBasisOf(importCountry);
   if (!hasInputs) return { ...emptyResult(importCountry, 'no-value', 'needs-input'), needInputs: ['Mã HS và giá trị hàng'] };
   if (!entry) return { ...emptyResult(importCountry, 'no-data', 'unavailable'), missing: ['Thuế suất nhập khẩu (chưa có dữ liệu cho mã HS + nước nhập)'] };
+  if (ctx.basicOnly) {
+    const basic = computeDuty(importCountry, cif, fob, { ...entry, additionalPct: 0, otherPct: 0, otherPctMissing: false, fees: [], feePct: 0 }, hasInputs, qty,
+      { ...ctx, basicOnly: false, measures: [], measuresChecked: true, charges: ctx.charges?.filter((r) => r.kind === 'vat') });
+    basic.completeness = basic.completeness === 'needs-input' ? 'needs-input' : 'partial';
+    if (entry.additionalPct) basic.missing.push(`Nguồn có ghi ${entry.additionalLabel || 'thuế bổ sung'} ${entry.additionalPct}%: chưa cộng trong phạm vi 2 loại thuế cơ bản, cần kiểm tra riêng.`);
+    basic.missing.push('Ngoài phạm vi: thuế bổ sung, phòng vệ thương mại và các thuế/phí chuyên ngành chưa tính.');
+    basic.assumptions.push('Chỉ tạm tính thuế nhập khẩu và VAT/GST nhập khẩu. Cơ sở VAT có thể thay đổi nếu có thuế bổ sung.');
+    return basic;
+  }
   const date = ctx.date || todayIso();
   const customsValue = round2(Math.max(0, basis.basis === 'CIF' ? cif : fob));
   const missing: string[] = [], needInputs: string[] = [], conditions = [...(entry.conditions ?? [])], assumptions: string[] = [], contingent: string[] = [];

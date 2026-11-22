@@ -1,3 +1,4 @@
+import { handleAis } from './ais.mjs';
 /**
  * API trung gian của PortRank – chạy trong máy chủ Node (`npm start`) và trong dev server của Vite.
  * Giữ KEY ở phía máy chủ: trình duyệt không bao giờ thấy key hãng tàu.
@@ -184,6 +185,7 @@ export async function handleApi(method, rawUrl, env = process.env) {
   if (method !== 'GET') return json(405, { error: 'Chỉ hỗ trợ GET' });
   try {
     // Liveness is independent of optional, billable data providers.
+    if (url.pathname.startsWith('/api/ais/')) return await handleAis(url, env);
     if (url.pathname === '/api/health') return json(200, { status: 'ok' }, { 'Cache-Control': 'no-store' });
     if (url.pathname === '/api/config') {
       const { browserKey: _publicBrowserKey, ...road } = roadConfig(env);

@@ -1,329 +1,103 @@
 import { useState } from 'react';
-import { useRoadConfig } from '../hooks/useRoadConfig';
-import { INCOTERMS, termsForMode } from '../config/incoterms';
+import { INCOTERMS, COST_ITEMS, termsForMode } from '../config/incoterms';
 import { CARGO_LABEL, CONTAINER_LABEL } from '../config/pricing';
-import { CRITERIA_LABEL, PRIORITY_LABEL, type Weights } from '../config/weights';
-import { CARRIERS } from '../data/carriers';
+import { PRIORITY_LABEL } from '../config/weights';
 import { COUNTRIES, ftasBetween } from '../data/countries';
-import { SIMULATED_CRITERIA } from '../lib/ranking';
-import { useDataStore } from '../store/useDataStore';
+import { CARRIERS } from '../data/carriers';
 import { roadAvailability } from '../data/landBlocks';
 import { runPlan } from '../lib/actions';
-import { suggestIncoterm } from '../lib/incoterm';
 import { useAppStore } from '../store/useAppStore';
-import type { CargoType, ContainerType, Incoterm, Priority, TransportMode } from '../types';
+import { usePlannerLayout, type InputPanel } from '../store/usePlannerLayout';
+import type { CargoType, ContainerType, Incoterm, Priority } from '../types';
+import { deviceTimeZone, minimumDeparture } from '../lib/simulation';
+import { useRoadConfig } from '../hooks/useRoadConfig';
 import AddressInput from './AddressInput';
 import HsInput from './HsInput';
-import { deviceTimeZone, minimumDeparture } from '../lib/simulation';
+import AisControls from './AisControls';
 
-const SELLER_C = '#38bdf8', BUYER_C = '#fb923c';
-
-function Block({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
-  return (
-    <section className="card px-3 py-2.5">
-      <h2 className="mb-2 flex items-center gap-2 text-[13px] font-semibold text-fg">
-        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold/20 text-[11px] text-amber-200">{n}</span>
-        {title}
-      </h2>
-      <div className="space-y-2">{children}</div>
-    </section>
-  );
+const CO_LABEL: Record<string, string> = { ACFTA: 'Mẫu E · ACFTA', ATIGA: 'Mẫu D / e-Form D · ATIGA', RCEP: 'Chứng từ xuất xứ RCEP', CPTPP: 'Chứng từ xuất xứ CPTPP', EVFTA: 'Chứng từ xuất xứ EVFTA', UKVFTA: 'Chứng từ xuất xứ UKVFTA', VKFTA: 'Mẫu VK · VKFTA', VJEPA: 'Mẫu VJ · VJEPA' };
+function Group({ title, children }: { title: string; children: React.ReactNode }) {
+  return <section className="input-group"><h2>{title}</h2><div className="space-y-3">{children}</div></section>;
+}
+function Choice<T extends string>({ value, options, onChange, label }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string }) {
+  return <div className="input-segments" role="group" aria-label={label}>{options.map((o) => <button key={o.value} className={value === o.value ? 'selected' : ''} aria-pressed={value === o.value} onClick={() => onChange(o.value)}>{o.label}</button>)}</div>;
 }
 
-function Seg<T extends string>({ value, options, onChange }: { value: T; options: { v: T; label: string }[]; onChange: (v: T) => void }) {
-  return (
-    <div className="flex overflow-hidden rounded-lg border border-line">
-      {options.map((o) => (
-        <button key={o.v} onClick={() => onChange(o.v)} className={`flex-1 px-2 py-1.5 text-xs font-medium transition ${value === o.v ? 'bg-gold/20 text-amber-200' : 'bg-well text-mute hover:text-fg'}`}>
-          {o.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-export default function Sidebar() {
-  const f = useAppStore((s) => s.form);
-  const setForm = useAppStore((s) => s.setForm);
-  const setMode = useAppStore((s) => s.setMode);
-  const setTerm = useAppStore((s) => s.setTerm);
-  const setPriority = useAppStore((s) => s.setPriority);
-  const weights = useAppStore((s) => s.weights);
-  const setWeight = useAppStore((s) => s.setWeight);
-  const planning = useAppStore((s) => s.planning);
-  const plan = useAppStore((s) => s.plan);
-  const notice = useAppStore((s) => s.notice);
-  const planError = useAppStore((s) => s.planError);
-  const [more, setMore] = useState(false);
-  const [carrierOpen, setCarrierOpen] = useState(false);
-  const [suggest, setSuggest] = useState(false);
-  const [showVia, setShowVia] = useState(false);
-  const { config: roadConfig } = useRoadConfig(f.mode === 'road');
-
-  const sellerC = f.role === 'seller' ? f.mine?.country : f.partner?.country;
-  const buyerC = f.role === 'seller' ? f.partner?.country : f.mine?.country;
-  const road = roadAvailability(sellerC, buyerC);
+export default function Sidebar({ section }: { section: InputPanel }) {
+  const f = useAppStore((s) => s.form), setForm = useAppStore((s) => s.setForm), appSet = useAppStore((s) => s.set);
+  const setMode = useAppStore((s) => s.setMode), setTerm = useAppStore((s) => s.setTerm);
+  const invalid = useAppStore((s) => s.termNeedsSelection), notice = useAppStore((s) => s.notice);
+  const planning = useAppStore((s) => s.planning), error = useAppStore((s) => s.planError);
+  const [knowsHs, setKnowsHs] = useState(true), [showVia, setShowVia] = useState(!!f.roadVia);
+  const seller = f.role === 'seller' ? f.mine : f.partner, buyer = f.role === 'buyer' ? f.mine : f.partner;
+  const road = roadAvailability(seller?.country, buyer?.country);
+  const { config } = useRoadConfig(section === 'route' && f.mode === 'road');
+  const ftas = f.origin && buyer?.country ? ftasBetween(f.origin, buyer.country) : [];
+  const coStatus = f.coStatus ?? (f.hasCo ? 'yes' : 'no');
   const terms = termsForMode(f.mode);
-  const simulated = useDataStore((s) => s.simulatedMetrics);
-  const setSimulated = useDataStore((s) => s.setSimulatedMetrics);
-  const originC = f.origin || sellerC;
-  const ftaChoices = originC && buyerC ? ftasBetween(originC, buyerC) : [];
-  const containerised = f.shipMode === 'LCL' || f.cargo !== 'oog';
-  const seaOnlyWarn = f.mode === 'sea' && INCOTERMS[f.term].group === 'sea' && containerised;
-  const sellerPlace = f.role === 'seller' ? f.mine : f.partner, buyerPlace = f.role === 'seller' ? f.partner : f.mine;
-  const needAddr =
-    (f.term === 'EXW' && sellerPlace?.kind === 'country') || (['DAP', 'DPU', 'DDP'].includes(f.term) && buyerPlace?.kind === 'country');
-
-  const pickMode = (m: TransportMode) => {
-    if (m === f.mode) return;
-    setMode(m);
-    if (plan) runPlan();
+  const setOrigin = (origin: string) => setForm({ origin, fta: '', hasCo: false });
+  const apply = () => {
+    if (f.mine && f.partner) void runPlan();
+    else { useAppStore.getState().showToast('Đã giữ thông tin hàng. Tiếp tục chọn tuyến và điều kiện.'); usePlannerLayout.getState().open('route'); }
   };
-  const pickTerm = (t: Incoterm) => setTerm(t);
-  const toggleCarrier = (id: string) => setForm({ carriers: f.carriers.includes(id) ? f.carriers.filter((c) => c !== id) : [...f.carriers, id] });
-
-  return (
-    <div className="flex h-full flex-col">
-    <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto p-2.5">
-      <Block n={1} title="Tuyến">
-        <div className="flex items-center gap-2">
-          <label className="lbl !mb-0 shrink-0">Tôi là</label>
-          <div className="flex-1"><Seg value={f.role} onChange={(role) => setForm({ role })} options={[{ v: 'buyer', label: 'Người mua (nhập)' }, { v: 'seller', label: 'Người bán (xuất)' }]} /></div>
-        </div>
-        <AddressInput label="Bên tôi" value={f.mine} onChange={(mine) => setForm({ mine })} color={f.role === 'seller' ? SELLER_C : BUYER_C} placeholder="VD: Bình Dương, Việt Nam – hoặc Việt Nam" />
-        <AddressInput label="Bên đối tác" value={f.partner} onChange={(partner) => setForm({ partner })} color={f.role === 'seller' ? BUYER_C : SELLER_C} placeholder="VD: Munich, Đức – hoặc Đức" />
-        <div>
-          <label className="lbl" htmlFor="road-departure">Ngày, giờ khởi hành</label>
-          <div className="flex items-center gap-2">
-            <input id="road-departure" className="field min-w-0" type="datetime-local" min={minimumDeparture()} value={f.roadDepartureTime ?? ''} onChange={(e) => setForm({ roadDepartureTime: e.target.value })} />
-            <button className="btn shrink-0" onClick={() => setForm({ roadDepartureTime: '' })}>Đi ngay</button>
-          </div>
-          <p className="mt-1 text-xs text-mute">{f.roadDepartureTime ? 'Giờ đã chọn' : 'Để trống = đi ngay'} · múi giờ {deviceTimeZone()}. Bấm Tìm tuyến tối ưu để áp dụng.</p>
-        </div>
-        {f.mode === 'road' && (
-          <div>
-            <p className="mt-1 text-[10.5px] text-mute">{roadConfig?.provider === 'tomtom' ? 'TomTom có xét giao thông. Giờ tương lai là dự báo; giờ đi theo múi giờ thiết bị.' : roadConfig?.provider === 'google' ? 'Google Maps có xét giao thông, giờ đi theo múi giờ thiết bị.' : roadConfig?.provider === 'osrm' ? 'OpenStreetMap / OSRM · bản thử. Thời gian chưa xét kẹt xe và không dự báo theo giờ đi.' : 'Đang kiểm tra nguồn đường bộ.'} Chọn thành phố/địa chỉ ở hai đầu. Tuyến ô tô chưa xét hạn chế xe tải/container.</p>
-            {(roadConfig?.provider === 'osrm' || roadConfig?.provider === 'tomtom' || f.roadVia) && <div className="mt-2 space-y-1">
-              <button className="text-[11px] text-sky underline" onClick={() => { if (showVia || f.roadVia) { setShowVia(false); setForm({ roadVia: null }); } else setShowVia(true); }}>{showVia || f.roadVia ? 'Bỏ điểm đi qua' : 'Thêm điểm đi qua (tuỳ chọn)'}</button>
-              {(showVia || f.roadVia) && <AddressInput label="Đi qua" value={f.roadVia ?? null} onChange={(roadVia) => setForm({ roadVia })} color="#a78bfa" placeholder="VD: Đà Nẵng, Việt Nam" />}
-            </div>}
-          </div>
-        )}
-        <div className={f.mode === 'sea' ? '' : 'opacity-40'}>
-          <label className="lbl">Hãng tàu {f.mode !== 'sea' && '(chỉ với Đường biển)'}</label>
-          <button disabled={f.mode !== 'sea'} onClick={() => setCarrierOpen(!carrierOpen)} className="field flex items-center justify-between text-left">
-            <span className="truncate">{f.carriers.length ? f.carriers.map((id) => CARRIERS.find((c) => c.id === id)?.name).join(', ') : 'Tất cả hãng'}</span>
-            <span className="text-mute">{carrierOpen ? '▴' : '▾'}</span>
-          </button>
-          {carrierOpen && f.mode === 'sea' && (
-            <div className="mt-1.5 flex flex-wrap gap-1.5">
-              <button className={`btn !px-2 !py-0.5 !text-[11px] ${!f.carriers.length ? 'btn-on' : ''}`} onClick={() => setForm({ carriers: [] })}>Tất cả hãng</button>
-              {CARRIERS.map((c) => (
-                <button key={c.id} title={`${c.scac} · ${c.alliance} (${c.allianceAsOf}, chưa xác minh)`} className={`btn !px-2 !py-0.5 !text-[11px] ${f.carriers.includes(c.id) ? 'btn-on' : ''}`} onClick={() => toggleCarrier(c.id)}>
-                  {c.name}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      </Block>
-
-      <Block n={2} title="Hàng hóa">
-        <div className="grid grid-cols-2 gap-2">
-          <div>
-            <label className="lbl">Loại hàng</label>
-            <select className="field" value={f.cargo} onChange={(e) => setForm({ cargo: e.target.value as CargoType })}>
-              {(Object.keys(CARGO_LABEL) as CargoType[]).map((k) => <option key={k} value={k}>{CARGO_LABEL[k]}</option>)}
-            </select>
-          </div>
-          <div>
-            <label className="lbl">Hình thức</label>
-            <Seg value={f.shipMode} onChange={(shipMode) => setForm({ shipMode })} options={[{ v: 'FCL', label: 'FCL' }, { v: 'LCL', label: 'LCL' }]} />
-          </div>
-        </div>
-        {f.shipMode === 'FCL' ? (
-          <div className="grid grid-cols-[1fr_84px] gap-2">
-            <div>
-              <label className="lbl">Container</label>
-              <select className="field" value={f.container} onChange={(e) => setForm({ container: e.target.value as ContainerType })}>
-                {(Object.keys(CONTAINER_LABEL) as ContainerType[]).map((k) => <option key={k} value={k}>{CONTAINER_LABEL[k]}</option>)}
-              </select>
-            </div>
-            <div>
-              <label className="lbl">Số lượng</label>
-              <input type="number" min={1} max={200} className="field" value={f.quantity} onChange={(e) => setForm({ quantity: Math.max(1, +e.target.value || 1) })} />
-            </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-2 gap-2">
-            <div>
-              <label className="lbl">Thể tích (CBM)</label>
-              <input type="number" min={0.1} step={0.1} className="field" value={f.cbm} onChange={(e) => setForm({ cbm: Math.max(0.1, +e.target.value || 0.1) })} />
-            </div>
-            <div>
-              <label className="lbl">Khối lượng (kg)</label>
-              <input type="number" min={1} className="field" value={f.weightKg} onChange={(e) => setForm({ weightKg: Math.max(1, +e.target.value || 1) })} />
-            </div>
-          </div>
-        )}
-        <div className="grid grid-cols-[140px_1fr] gap-2">
-          <div>
-            <label className="lbl">Mã HS (chuẩn HS6)</label>
-            <HsInput value={f.hs} onChange={(hs) => setForm({ hs })} onPickDesc={(d) => !f.hsDesc && setForm({ hsDesc: d })} />
-          </div>
-          <div>
-            <label className="lbl">Mô tả hàng</label>
-            <input className="field" placeholder="VD: đồ gỗ nội thất" value={f.hsDesc} onChange={(e) => setForm({ hsDesc: e.target.value })} />
-          </div>
-        </div>
-        <div className="grid grid-cols-[1fr_92px] gap-2">
-          <div>
-            <label className="lbl">Giá trị hàng (USD)</label>
-            <input type="number" min={0} step={100} className="field" placeholder="0" value={f.goodsValue || ''} onChange={(e) => setForm({ goodsValue: Math.max(0, +e.target.value || 0) })} />
-          </div>
-          <div>
-            <label className="lbl">Giá báo theo</label>
-            <select className="field" value={f.valueTerm} onChange={(e) => setForm({ valueTerm: e.target.value as Incoterm })}>
-              {termsForMode('sea').map((t) => <option key={t}>{t}</option>)}
-            </select>
-          </div>
-        </div>
-        <div>
-          <label className="lbl" title="Dùng cho thuế tuyệt đối / theo lượng, vd 90¢/đôi, 2.50 EUR/100 kg, 1.20 EUR/hl">Số lượng tính thuế theo lượng <span className="font-normal text-mute">(nếu có)</span></label>
-          <div className="grid grid-cols-3 gap-2">
-            <input type="number" min={0} className="field" placeholder="Chiếc/đôi" title="Số lượng sản phẩm (chiếc, đôi, cái)" value={f.dutyUnits || ''} onChange={(e) => setForm({ dutyUnits: Math.max(0, +e.target.value || 0) })} />
-            <input type="number" min={0} className="field" placeholder="KL tịnh kg" title="Khối lượng TỊNH (kg) theo luật thuế. Để trống = chưa biết: thuế theo kg sẽ báo “cần nhập”, không lấy khối lượng cả bì hay giá trị mặc định" value={f.netKg || ''} onChange={(e) => setForm({ netKg: Math.max(0, +e.target.value || 0) })} />
-            <input type="number" min={0} className="field" placeholder="Lít" title="Thể tích (lít) – đồ uống, hoá chất lỏng" value={f.dutyLiters || ''} onChange={(e) => setForm({ dutyLiters: Math.max(0, +e.target.value || 0) })} />
-          </div>
-        </div>
-        <div className="rounded-md border border-line/60 p-2">
-          <label className="flex items-center gap-2 text-xs text-fg">
-            <input type="checkbox" checked={f.hasCo} onChange={(e) => setForm({ hasCo: e.target.checked })} /> Có C/O / chứng từ xuất xứ (xét thuế ưu đãi FTA)
-          </label>
-          {f.hasCo && (
-            <div className="mt-1.5">
-              <label className="lbl">Hiệp định áp dụng <span className="font-normal text-mute">(mỗi C/O chỉ dùng cho hiệp định của nó)</span></label>
-              <input className="field" list="fta-list" placeholder="Chưa chọn = mức thấp nhất, có điều kiện" value={f.fta} onChange={(e) => setForm({ fta: e.target.value })} />
-              <datalist id="fta-list">{ftaChoices.map((x) => <option key={x} value={x} />)}</datalist>
-            </div>
-          )}
-          {!f.hasCo && <div className="mt-1 text-[10.5px] text-mute">Đang tính thuế MFN; mức ưu đãi (nếu có) hiện ở tab Thuế nhập khẩu.</div>}
-        </div>
-      </Block>
-
-      <Block n={3} title="Điều kiện giao hàng">
-        <div>
-          <label className="lbl">Phương thức vận tải</label>
-          <div className="grid grid-cols-2 gap-2">
-            <button onClick={() => pickMode('sea')} className={`btn !py-2 !text-[13px] ${f.mode === 'sea' ? 'btn-on' : ''}`}>🚢 Đường biển</button>
-            <button onClick={() => road.ok && pickMode('road')} disabled={!road.ok} title={road.reason} className={`btn !py-2 !text-[13px] ${f.mode === 'road' ? 'btn-on' : ''}`}>🚚 Đường bộ</button>
-          </div>
-          {!road.ok && f.mine && f.partner && <p className="mt-1 text-[10.5px] text-mute">Đường bộ không dùng được: {road.reason}.</p>}
-        </div>
-        <div>
-          <div className="mb-1 flex items-center justify-between">
-            <label className="lbl !mb-0">Điều kiện (Incoterms® 2020)</label>
-            <button className="text-[11px] text-sky hover:underline" onClick={() => setSuggest(!suggest)}>✨ Gợi ý cho tôi</button>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {terms.map((t) => (
-              <button key={t} onClick={() => pickTerm(t)} title={INCOTERMS[t].nameVi} className={`btn w-[50px] !gap-0.5 !px-0 !py-1.5 !text-[12.5px] !font-semibold ${f.term === t ? 'btn-on' : ''}`}>
-                {t}{f.mode === 'sea' && INCOTERMS[t].group === 'sea' && <span className="text-[10px] opacity-70" title="Chỉ dùng cho đường biển và thủy nội địa">⚓</span>}
-              </button>
-            ))}
-          </div>
-          {suggest && (
-            <div className="mt-2 rounded-lg border border-line bg-well p-2 text-[11.5px]">
-              <div className="mb-1.5 text-mute">Ai sẽ book vận tải chặng chính?</div>
-              <div className="flex gap-1.5">
-                {[true, false].map((iBook) => {
-                  const sg = suggestIncoterm(f.role, iBook, f.cargo, f.mode);
-                  return (
-                    <button key={String(iBook)} className="btn flex-1 !flex-col !items-start !whitespace-normal !text-left" onClick={() => { setTerm(sg.term); setSuggest(false); useAppStore.getState().showToast(`Gợi ý: ${sg.term} – ${INCOTERMS[sg.term].nameVi}`); }} title={sg.reason}>
-                      <span className="text-mute">{iBook ? 'Tôi book' : 'Bên kia book'}</span>
-                      <b className="text-amber-200">→ {sg.term}</b>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-          {notice && <p className="mt-1.5 rounded bg-sky/10 px-2 py-1 text-[11px] text-cyan-200">ℹ️ {notice}</p>}
-          {seaOnlyWarn && <p className="mt-1.5 rounded bg-gold/10 px-2 py-1 text-[11px] text-amber-200">⚠️ ICC khuyến nghị dùng FCA / CPT / CIP cho hàng container.</p>}
-          {needAddr && <p className="mt-1.5 rounded bg-gold/10 px-2 py-1 text-[11px] text-amber-200">⚠️ Nhập địa chỉ cụ thể để tính đủ chi phí nội địa cho điều kiện này.</p>}
-        </div>
-      </Block>
-
-      <section className="card">
-        <button className="flex w-full items-center justify-between px-3 py-2 text-[12.5px] font-medium text-mute hover:text-fg" onClick={() => setMore(!more)}>
-          <span>Tùy chọn thêm</span>
-          <span>{more ? '▴' : '▾'}</span>
-        </button>
-        {more && (
-          <div className="space-y-2.5 border-t border-line p-3">
-            <div className="grid grid-cols-2 gap-2">
-              <div>
-                <label className="lbl">Ngày hàng sẵn sàng</label>
-                <input type="date" className="field" value={f.readyDate} onChange={(e) => setForm({ readyDate: e.target.value })} />
-              </div>
-              <div>
-                <label className="lbl">Xuất xứ hàng hóa</label>
-                <select className="field" value={f.origin} onChange={(e) => setForm({ origin: e.target.value })}>
-                  <option value="">= nước người bán</option>
-                  {COUNTRIES.map((c) => <option key={c.iso2} value={c.iso2}>{c.name}</option>)}
-                </select>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div>
-                <label className="lbl" title="Ngày dùng để chọn mức thuế có hiệu lực và sàn/trần phí theo năm tài chính">Ngày khai hải quan dự kiến</label>
-                <input type="date" className="field" value={f.customsDate} onChange={(e) => setForm({ customsDate: e.target.value })} />
-              </div>
-              <div>
-                <label className="lbl" title="Dùng khi thuế chống bán phá giá có mức riêng theo công ty">Nhà sản xuất / xuất khẩu</label>
-                <input className="field" placeholder="(nếu biết)" value={f.company} onChange={(e) => setForm({ company: e.target.value })} />
-              </div>
-            </div>
-            <div>
-              <label className="lbl">Ưu tiên</label>
-              <Seg value={f.priority} onChange={(p) => setPriority(p as Priority)} options={(Object.keys(PRIORITY_LABEL) as Priority[]).map((v) => ({ v, label: PRIORITY_LABEL[v] }))} />
-              <div className="mt-2 space-y-1">
-                {(Object.keys(weights) as (keyof Weights)[]).map((k) => (
-                  <div key={k} className={`flex items-center gap-2 text-[11px] text-mute ${!simulated && SIMULATED_CRITERIA.includes(k) ? 'opacity-50' : ''}`} title={!simulated && SIMULATED_CRITERIA.includes(k) ? 'Chưa có dữ liệu thật – tiêu chí này không được tính điểm' : undefined}>
-                    <span className="w-20 shrink-0">{CRITERIA_LABEL[k]}{!simulated && SIMULATED_CRITERIA.includes(k) ? ' *' : ''}</span>
-                    <input type="range" min={0} max={100} value={weights[k]} onChange={(e) => setWeight(k, +e.target.value)} className="h-1 flex-1" />
-                    <span className="w-7 text-right text-fg">{weights[k]}</span>
-                  </div>
-                ))}
-                <label className="flex items-center gap-2 pt-1 text-[11px] text-mute">
-                  <input type="checkbox" checked={simulated} onChange={(e) => setSimulated(e.target.checked)} /> Chế độ demo: cho dữ liệu MÔ PHỎNG (ổn định giá, tần suất tàu *) tham gia xếp hạng
-                </label>
-              </div>
-            </div>
-            <div>
-              <label className="lbl">Bán kính tìm cảng (chỉ với nhánh Địa chỉ): {f.radiusKm} km</label>
-              <input type="range" min={100} max={1000} step={50} value={f.radiusKm} onChange={(e) => setForm({ radiusKm: +e.target.value })} className="w-full" />
-            </div>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-fg">
-              <label className="flex items-center gap-2"><input type="checkbox" checked={f.avoidRedSea} onChange={(e) => setForm({ avoidRedSea: e.target.checked })} /> Tránh Biển Đỏ</label>
-              <label className="flex items-center gap-2"><input type="checkbox" checked={f.avoidPanama} onChange={(e) => setForm({ avoidPanama: e.target.checked })} /> Tránh kênh Panama</label>
-              <label className="flex items-center gap-2"><input type="checkbox" checked={f.woodPallet} onChange={(e) => setForm({ woodPallet: e.target.checked })} /> Có pallet / bao bì gỗ</label>
-            </div>
-          </div>
-        )}
-      </section>
-
-      {planError && <p className="rounded-lg bg-red-500/10 px-3 py-2 text-xs text-red-200">{planError}</p>}
+  return <div className="planner-form">
+    <div className="planner-form-scroll">
+    {section === 'cargo' ? <>
+      <Group title="Thông tin sản phẩm">
+        <Choice label="Cách nhập mã HS" value={knowsHs ? 'known' : 'unknown'} onChange={(v) => setKnowsHs(v === 'known')} options={[{ value: 'known', label: 'Đã biết mã HS' }, { value: 'unknown', label: 'Chưa biết mã HS' }]} />
+        <div><label className="lbl" htmlFor="goods-description">Mô tả hàng hóa</label><textarea id="goods-description" className="field" rows={2} placeholder="Tên hàng, chất liệu, công dụng…" value={f.hsDesc} onChange={(e) => setForm({ hsDesc: e.target.value })} /></div>
+        <div><label className="lbl">{knowsHs ? 'Mã HS theo nước nhập' : 'Tra danh mục HS theo mã hoặc từ khóa tiếng Anh'}</label><HsInput value={f.hs} onChange={(hs) => setForm({ hs })} onPickDesc={(hsDesc) => !f.hsDesc && setForm({ hsDesc })} />
+          <p className="input-help">Danh mục gợi ý HS6; cần đối chiếu mã chi tiết và mô tả theo nước nhập. Chưa chọn mã thì chưa tính được thuế.</p></div>
+        <div className="input-grid"><div><label className="lbl" htmlFor="cargo-type">Loại hàng</label><select id="cargo-type" className="field" value={f.cargo} onChange={(e) => setForm({ cargo: e.target.value as CargoType })}>{(Object.keys(CARGO_LABEL) as CargoType[]).map((k) => <option key={k} value={k}>{CARGO_LABEL[k]}</option>)}</select></div>
+          <div><label className="lbl" htmlFor="goods-condition">Tình trạng hàng</label><select id="goods-condition" className="field" value={f.goodsCondition ?? 'new'} onChange={(e) => setForm({ goodsCondition: e.target.value })}><option value="new">Mới</option><option value="used">Đã qua sử dụng</option><option value="unknown">Chưa rõ</option></select></div></div>
+        <div><label className="lbl" htmlFor="origin-country">Nước xuất xứ / sản xuất</label><select id="origin-country" className="field" value={f.origin} onChange={(e) => setOrigin(e.target.value)}><option value="">Chưa rõ</option>{COUNTRIES.map((c) => <option key={c.iso2} value={c.iso2}>{c.name}</option>)}</select></div>
+        <div className="input-grid"><div><label className="lbl" htmlFor="product-count">Số lượng sản phẩm</label><input id="product-count" type="number" min={0} className="field" value={f.dutyUnits || ''} onChange={(e) => setForm({ dutyUnits: Math.max(0, +e.target.value) })} /></div><div><label className="lbl" htmlFor="product-unit">Đơn vị</label><select id="product-unit" className="field" value={f.productUnit ?? 'Cái'} onChange={(e) => setForm({ productUnit: e.target.value })}>{['Cái', 'Chiếc', 'Đôi', 'Bộ', 'Kg', 'Lít'].map((x) => <option key={x}>{x}</option>)}</select></div></div>
+        <div><label className="lbl" htmlFor="goods-value">Tổng giá trị hàng (USD)</label><input id="goods-value" type="number" min={0} step="any" className="field" value={f.goodsValue || ''} onChange={(e) => setForm({ goodsValue: Math.max(0, +e.target.value || 0) })} /></div>
+        <details className="input-details"><summary>Giá đã gồm những khoản nào?</summary><p className="input-help">Không chọn = giá riêng hàng hóa. Chỉ đánh dấu khoản đã nằm trọn trong giá nhập để tránh cộng trùng.</p>
+          {f.priceIncludes === undefined && <p className="input-warning">Báo giá đã lưu dùng cơ sở {f.valueTerm}. Chọn lại các khoản đã gồm để cập nhật cách tính.</p>}
+          {COST_ITEMS.map((item) => <label key={item.n} className="input-check"><input type="checkbox" checked={f.priceIncludes?.includes(item.n) ?? false} onChange={(e) => setForm({ priceIncludes: e.target.checked ? [...(f.priceIncludes ?? []), item.n] : (f.priceIncludes ?? []).filter((n) => n !== item.n) })} />{item.label[f.mode]}</label>)}
+        </details>
+        <div className="input-grid"><div><label className="lbl" htmlFor="gross-weight">Khối lượng cả bì (kg)</label><input id="gross-weight" className="field" type="number" min={0} value={f.weightKg || ''} onChange={(e) => setForm({ weightKg: Math.max(0, +e.target.value || 0) })} /></div><div><label className="lbl" htmlFor="cargo-cbm">Thể tích (m³)</label><input id="cargo-cbm" className="field" type="number" min={0} step="any" value={f.cbm || ''} onChange={(e) => setForm({ cbm: Math.max(0, +e.target.value || 0) })} /></div></div>
+        <details className="input-details"><summary>Thông tin bổ sung theo loại hàng</summary><div className="input-grid"><div><label className="lbl">Khối lượng tịnh (kg)</label><input className="field" aria-label="Khối lượng tịnh" type="number" min={0} value={f.netKg || ''} onChange={(e) => setForm({ netKg: Math.max(0, +e.target.value || 0) })} /></div><div><label className="lbl">Dung tích (lít)</label><input className="field" aria-label="Dung tích tính thuế" type="number" min={0} value={f.dutyLiters || ''} onChange={(e) => setForm({ dutyLiters: Math.max(0, +e.target.value || 0) })} /></div></div><label className="input-check"><input type="checkbox" checked={f.woodPallet} onChange={(e) => setForm({ woodPallet: e.target.checked })} /> Có pallet / bao bì gỗ</label></details>
+      </Group>
+      <Group title="Chứng từ xuất xứ (C/O)">
+        <Choice label="Chứng từ xuất xứ" value={coStatus} onChange={(coStatus) => setForm({ coStatus, hasCo: coStatus === 'yes' && !!f.fta, ...(coStatus !== 'yes' && { fta: '' }) })} options={[{ value: 'no', label: 'Không có' }, { value: 'unknown', label: 'Chưa rõ' }, { value: 'yes', label: 'Có' }]} />
+        {coStatus === 'yes' && <div><label className="lbl" htmlFor="co-form">Mẫu / loại chứng từ</label><select id="co-form" className="field" value={f.fta} onChange={(e) => setForm({ fta: e.target.value, hasCo: !!e.target.value })}><option value="">Chọn chứng từ phù hợp</option>{ftas.map((fta) => <option key={fta} value={fta}>{CO_LABEL[fta] ?? fta}</option>)}</select><p className="input-help">{!f.origin || !buyer ? 'Chọn xuất xứ và nước nhập để lọc lựa chọn.' : ftas.length ? 'Gợi ý theo cặp quốc gia; cần chứng từ hợp lệ và đáp ứng quy tắc xuất xứ.' : 'Chưa có chứng từ phù hợp trong danh mục. Cần tra cứu thêm.'}</p></div>}
+        <div><label className="lbl" htmlFor="customs-date">Ngày dự kiến khai hải quan nhập</label><input id="customs-date" type="date" className="field" value={f.customsDate} onChange={(e) => setForm({ customsDate: e.target.value })} /></div>
+        <p className="input-help">Trước mắt tạm tính thuế nhập khẩu và VAT/GST nhập khẩu. Thuế phòng vệ, thuế chuyên ngành và phát sinh cần tra riêng; không coi phần chưa biết là 0.</p>
+        {!f.origin && <p className="input-warning">Chưa rõ xuất xứ: kết quả chưa thể chốt ưu đãi và các biện pháp áp dụng.</p>}
+      </Group>
+    </> : <>
+      <Group title="Tuyến đường">
+        <Choice label="Vai trò của tôi" value={f.role} onChange={(role) => setForm({ role, fta: '', hasCo: false })} options={[{ value: 'buyer', label: 'Người mua' }, { value: 'seller', label: 'Người bán' }]} />
+        <AddressInput label="Bên tôi" value={f.mine} onChange={(mine) => setForm({ mine, fta: '', hasCo: false })} color="#2563eb" placeholder="Thành phố, địa chỉ hoặc quốc gia" />
+        <AddressInput label="Bên đối tác" value={f.partner} onChange={(partner) => setForm({ partner, fta: '', hasCo: false })} color="#f59e0b" placeholder="Thành phố, địa chỉ hoặc quốc gia" />
+        <div><label className="lbl" htmlFor="road-departure">Ngày, giờ khởi hành</label><div className="flex gap-2"><input id="road-departure" className="field min-w-0" type="datetime-local" min={minimumDeparture()} value={f.roadDepartureTime ?? ''} onChange={(e) => setForm({ roadDepartureTime: e.target.value })} /><button className="btn shrink-0" onClick={() => setForm({ roadDepartureTime: '' })}>Đi ngay</button></div><p className="input-help">Múi giờ {deviceTimeZone()}. Để trống = đi ngay.</p></div>
+      </Group>
+      <Group title="Phương thức vận chuyển">
+        <div className="input-segments"><button className={f.mode === 'sea' ? 'selected' : ''} aria-pressed={f.mode === 'sea'} onClick={() => setMode('sea')}>🚢 Đường biển</button><button className={f.mode === 'road' ? 'selected' : ''} aria-pressed={f.mode === 'road'} disabled={!road.ok} title={road.reason} onClick={() => setMode('road')}>🚚 Đường bộ</button></div>
+        {!road.ok && f.mine && f.partner && <p className="input-help">{road.reason}</p>}
+        {f.mode === 'sea' ? <>
+          <Choice label="Hình thức vận chuyển" value={f.shipMode} onChange={(shipMode) => setForm({ shipMode })} options={[{ value: 'FCL', label: 'FCL · Nguyên container' }, { value: 'LCL', label: 'LCL · Hàng lẻ' }]} />
+          {f.shipMode === 'FCL' && <div className="input-grid"><div><label className="lbl">Container</label><select className="field" aria-label="Loại container" value={f.container} onChange={(e) => setForm({ container: e.target.value as ContainerType })}>{(Object.keys(CONTAINER_LABEL) as ContainerType[]).map((k) => <option key={k} value={k}>{CONTAINER_LABEL[k]}</option>)}</select></div><div><label className="lbl">Số container</label><input className="field" aria-label="Số container" type="number" min={1} max={200} value={f.quantity} onChange={(e) => setForm({ quantity: Math.max(1, Math.min(200, +e.target.value || 1)) })} /></div></div>}
+          <div><label className="lbl" htmlFor="carrier-select">Hãng tàu</label><select id="carrier-select" className="field" value={f.carriers[0] ?? ''} onChange={(e) => setForm({ carriers: e.target.value ? [e.target.value] : [] })}><option value="">Tất cả hãng</option>{CARRIERS.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
+          <AisControls />
+        </> : <>
+          <p className="input-help">{config?.provider === 'tomtom' || config?.provider === 'google' ? 'Thời gian tuyến có xét giao thông; giờ tương lai là dự báo.' : 'Nguồn đường bộ đang được kiểm tra hoặc chưa có dự báo giao thông.'} Tuyến ô tô chưa xác nhận hạn chế xe tải/container.</p>
+          <button className="btn" onClick={() => { setShowVia(!showVia); if (showVia) setForm({ roadVia: null }); }}>{showVia ? 'Bỏ điểm đi qua' : 'Thêm điểm đi qua'}</button>
+          {showVia && <AddressInput label="Đi qua" value={f.roadVia ?? null} onChange={(roadVia) => setForm({ roadVia })} color="#2563eb" placeholder="Thành phố / địa chỉ trung gian" />}
+        </>}
+      </Group>
+      <Group title="Điều kiện giao hàng">
+        <p className="input-help">Incoterms® 2020 · {terms.length} điều kiện phù hợp</p>
+        {(['any', 'sea'] as const).map((group) => { const list = terms.filter((t) => INCOTERMS[t].group === group); return !!list.length && <div key={group}><label className="lbl">{group === 'any' ? 'Mọi phương thức' : 'Riêng đường biển / thủy nội địa'}</label><div className="incoterm-choices">{list.map((t) => <button key={t} className={`btn ${!invalid && f.term === t ? 'btn-on' : ''}`} aria-pressed={!invalid && f.term === t} title={INCOTERMS[t].nameVi} onClick={() => setTerm(t as Incoterm, { silent: true })}>{t}</button>)}</div></div>; })}
+        {notice && <p role="status" className="input-warning">{notice}</p>}
+        <div><label className="lbl" htmlFor="named-delivery">Địa điểm giao hàng thỏa thuận</label><input id="named-delivery" className="field" placeholder="Địa chỉ / cảng / bãi cụ thể" value={f.namedDeliveryPlace ?? ''} onChange={(e) => setForm({ namedDeliveryPlace: e.target.value })} /><p className="input-help">{invalid ? 'Chọn lại Incoterm trước khi tính.' : INCOTERMS[f.term].nameVi} · Địa điểm này ghi kèm điều kiện; tuyến vận chuyển vẫn lấy theo hai đầu đã nhập.</p></div>
+      </Group>
+      <details className="input-details"><summary>Tùy chọn tuyến & xếp hạng</summary><label className="lbl">Ưu tiên</label><select className="field" value={f.priority} onChange={(e) => useAppStore.getState().setPriority(e.target.value as Priority)}>{(Object.keys(PRIORITY_LABEL) as Priority[]).map((k) => <option key={k} value={k}>{PRIORITY_LABEL[k]}</option>)}</select><label className="lbl mt-3">Ngày hàng sẵn sàng</label><input type="date" className="field" value={f.readyDate} onChange={(e) => setForm({ readyDate: e.target.value })} />{f.mode === 'sea' && <><label className="input-check"><input type="checkbox" checked={f.avoidRedSea} onChange={(e) => setForm({ avoidRedSea: e.target.checked })} /> Tránh Biển Đỏ</label><label className="input-check"><input type="checkbox" checked={f.avoidPanama} onChange={(e) => setForm({ avoidPanama: e.target.checked })} /> Tránh kênh Panama</label><label className="lbl">Bán kính tìm cảng: {f.radiusKm} km</label><input aria-label="Bán kính tìm cảng" type="range" min={100} max={1000} step={50} value={f.radiusKm} onChange={(e) => setForm({ radiusKm: +e.target.value })} /></>}</details>
+    </>}
+    {error && <p role="alert" className="input-warning">{error}</p>}
     </div>
-    <div className="shrink-0 border-t border-line bg-panel p-2.5">
-      <button
-        onClick={() => runPlan()}
-        disabled={!!planning}
-        className="w-full rounded-xl btn-primary px-4 py-3 text-sm font-bold transition disabled:opacity-60"
-      >
-        {planning ? `Đang tính… ${planning.total > 1 ? `${planning.done}/${planning.total}` : ''}` : '🔎 Tìm tuyến tối ưu'}
-      </button>
-    </div>
-    </div>
-  );
+    <footer><button className="btn-primary w-full rounded-xl px-4 py-3 font-semibold" disabled={!!planning || (section === 'route' && invalid)} onClick={section === 'cargo' ? apply : () => { appSet({ portView: null }); void runPlan(); }}>{planning ? 'Đang tìm tuyến…' : section === 'cargo' ? 'Áp dụng thông tin' : 'Tìm tuyến tối ưu'}</button></footer>
+  </div>;
 }

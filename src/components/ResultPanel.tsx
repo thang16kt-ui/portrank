@@ -8,6 +8,7 @@ import type { RankedOption } from '../lib/ranking';
 import { roadSourceLabel, roadTrafficLabel } from '../providers/RoadProvider';
 import { transitCountryNames } from '../lib/roadCountries';
 import { useAppStore, type DetailTab } from '../store/useAppStore';
+import { usePlannerLayout } from '../store/usePlannerLayout';
 import IncotermCard, { placeNamesOf } from './IncotermCard';
 
 const rankCls = (rank: number) => (rank === 1 ? 'bg-[#f59e0b] text-slate-900 shadow-[0_0_10px_rgba(251,191,36,.7)]' : rank <= 3 ? 'bg-[#38bdf8] text-slate-900' : 'bg-slate-600 text-white');
@@ -37,8 +38,8 @@ export function quoteText(plan: Plan, r: RankedOption, term: string): string {
     `Tuyến: ${plan.seller.label} → ${plan.buyer.label}`,
     ...(i.roadVia ? [`Đi qua: ${i.roadVia.label}`] : []),
     `${o.mode === 'sea' ? 'Đường biển' : 'Đường bộ'}: ${o.title}${o.route ? ` · ${fmtNm(o.route.distanceNm)}` : o.drivingRoute ? ` · ${fmtDrivingDistance(o.drivingRoute.distanceMeters)}` : o.roadKm != null ? ` · ${fmtKm(o.roadKm)}` : ''}`,
-    `Hàng: ${cargo}${i.hs ? ` · HS ${i.hs}` : ''}${i.goodsValue ? ` · trị giá ${usd(i.goodsValue)} (${i.valueTerm})` : ''}`,
-    `Điều kiện: ${term} – ${INCOTERMS[term as keyof typeof INCOTERMS].nameVi}`,
+    `Hàng: ${cargo}${i.hs ? ` · HS ${i.hs}` : ''}${i.goodsValue ? ` · trị giá ${usd(i.goodsValue)} (${i.priceIncludes ? 'theo các khoản đã khai báo' : i.valueTerm})` : ''}`,
+    `Điều kiện: ${term}${i.namedDeliveryPlace ? ` · ${i.namedDeliveryPlace}` : ''} – ${INCOTERMS[term as keyof typeof INCOTERMS].nameVi}`,
     o.drivingRoute ? `Thời gian lái xe: ${fmtDuration(o.drivingRoute.durationSeconds)} · ${roadSourceLabel(o.roadDirections)} (ô tô, ${roadTrafficLabel(o.roadDirections)}; chưa gồm nghỉ, bốc dỡ và cửa khẩu)` : `Thời gian: ${fmtDays(o.days.total)} (ước tính theo mô hình)`,
     ...(o.roadDirections ? [`${o.roadDirections.trafficAware ? `Giờ khởi hành: ${o.roadDirections.departureTime} · ` : 'Không dự báo theo giờ đi · '}lấy dữ liệu: ${o.roadDirections.fetchedAt}`, 'Tuyến ô tô chưa xác nhận hạn chế xe tải/container.'] : []),
     `Phạm vi: ${plan.scopeTitle}`,
@@ -212,6 +213,7 @@ function Details({ mode }: { mode: 'sea' | 'road' }) {
     <div className="flex h-full flex-col">
       <div className="mb-1.5 text-[12px] font-semibold text-fg">Xem chi tiết</div>
       <div className="space-y-1.5">
+        <button className="btn w-full !justify-start !whitespace-normal !text-left" onClick={() => usePlannerLayout.getState().open('cargo')}>📦 Thông tin hàng hóa</button>
         {DETAILS.filter((d) => !d.seaOnly || mode === 'sea').map((d) => (
           <button key={d.tab} className={`btn w-full !justify-start !gap-1.5 !px-2 !py-1.5 !text-[11.5px] !whitespace-normal !text-left ${open && tab === d.tab ? 'btn-on' : ''}`} onClick={() => set({ detailTab: d.tab, detailOpen: !(open && tab === d.tab) })}>
             <span>{d.icon}</span> {d.label}
@@ -231,23 +233,19 @@ export default function ResultPanel() {
   return (
     <div className="flex h-full gap-2.5 overflow-x-auto p-2.5 max-[899px]:h-auto max-[899px]:flex-col max-[899px]:overflow-visible">
       {plan && cur ? (
-        <section className={`${sec} w-[236px] overflow-y-auto`}><Overview plan={plan} r={cur} /></section>
+        <section className={`${sec} w-[270px] overflow-y-auto`}><Overview plan={plan} r={cur} /></section>
       ) : (
-        <section className={`${sec} flex w-[236px] flex-col justify-center text-center text-[12px] leading-relaxed text-mute`}>
-          <div className="text-2xl">🧭</div>
-          Nhập <b className="text-fg">bên tôi</b> và <b className="text-fg">bên đối tác</b> (quốc gia hoặc địa chỉ) rồi bấm <b className="text-amber-200">Tìm tuyến tối ưu</b>.
-          <div className="mt-1 text-[10.5px]">Mọi con số giá là ước tính, trừ khi bạn đã nhập bảng giá thật.</div>
+        <section className={`${sec} w-[270px] overflow-y-auto`}>
+          <h2 className="mb-2 font-semibold">Tuyến đang chọn</h2>
+          <div className="grid grid-cols-2 gap-2"><Big label="Bạn trả" value="—" /><Big label="Tổng giá hàng + chi phí đến cửa" value="—" /><Big label="Thời gian" value="—" /><Big label="Thuế NK & VAT nhập khẩu" value="Chưa tính" /></div>
+          <p className="mt-2 text-xs text-mute">Nhập hàng hóa và tuyến đường rồi bấm biểu tượng Mô phỏng. Giá chưa có dữ liệu sẽ không được coi là 0.</p>
         </section>
       )}
-      <section className={`${sec} min-w-[350px] flex-1 overflow-y-auto max-[899px]:min-w-0`}>
+      <section className={`${sec} min-w-[380px] flex-1 overflow-y-auto max-[899px]:min-w-0`}>
         <IncotermCard plan={plan} option={cur?.option ?? null} />
       </section>
-      {plan && cur && (
-        <>
-          <section className={`${sec} w-[264px] max-[899px]:max-h-[320px]`}><Ranking ranked={ranked} /></section>
-          <section className={`${sec} w-[150px]`}><Details mode={cur.option.mode} /></section>
-        </>
-      )}
+      <section className={`${sec} w-[290px] max-[899px]:max-h-[320px]`}>{plan && cur ? <Ranking ranked={ranked} /> : <><h2 className="mb-2 font-semibold">Xếp hạng tuyến</h2><p className="text-sm text-mute">Các phương án sẽ xuất hiện sau khi tính tuyến.</p></>}</section>
+      <section className={`${sec} w-[185px]`}><Details mode={cur?.option.mode ?? 'sea'} /></section>
     </div>
   );
 }

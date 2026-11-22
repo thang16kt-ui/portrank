@@ -7,6 +7,7 @@ import { unwrapLongitudes } from '../../lib/geo';
 import { journeyLegProgress, journeyPosition, journeyStage, journeyStatus, TRAFFIC_COLORS, type JourneyLeg } from '../../lib/journey';
 import { loadInlandJourney } from '../../lib/journeyRouting';
 import { transitCountryNames } from '../../lib/roadCountries';
+import AisLayer, { AisReadout } from './AisLayer';
 import SimulationReadout from '../SimulationReadout';
 import { getTrack } from '../../lib/actions';
 import { ServerRoadProvider, type RoadDirections } from '../../providers/RoadProvider';
@@ -34,6 +35,8 @@ export default function JourneyMap() {
   const [mapError, setMapError] = useState('');
   const [followStages, setFollowStages] = useState(true);
   const plan = useAppStore((s) => s.plan);
+  const view3d = useAppStore((s) => s.view3d);
+  const formMode = useAppStore((s) => s.form.mode);
   const planning = useAppStore((s) => s.planning);
   const planError = useAppStore((s) => s.planError);
   const current = useCurrent();
@@ -76,7 +79,7 @@ export default function JourneyMap() {
       leaflet.current = L;
       instance = L.map(holder.current, { preferCanvas: true, zoomControl: false }).setView([16, 106], 5);
       liveMap.current = instance;
-      L.control.zoom({ position: 'topright' }).addTo(instance);
+      L.control.zoom({ position: 'bottomright' }).addTo(instance);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19, attribution: '&copy; OpenStreetMap contributors',
       }).on('tileerror', () => { if (alive) setMapError('Một số mảnh bản đồ nền chưa tải được.'); }).addTo(instance);
@@ -126,6 +129,7 @@ export default function JourneyMap() {
     return out;
   }, [plan, option, road, route, inland, sea]);
 
+  const plannedPath = useMemo(() => legs.flatMap((l) => l.path), [legs]);
   const missingLeg = !road && !!plan && ((plan.seller.kind === 'address' && !inland.origin) || (plan.buyer.kind === 'address' && !inland.destination));
   const animationReady = !!legs.length && !missingLeg && !inland.loading;
   const stage = journeyStage(legs, progress);
@@ -159,7 +163,7 @@ export default function JourneyMap() {
     legs.forEach((leg) => {
       const path = latLngs(leg); all.push(...path);
       L.polyline(path, { color: '#fff', weight: 7, opacity: 0.75 }).addTo(group);
-      L.polyline(path, { color: leg.vehicle === 'ship' ? '#06b6d4' : '#2563eb', weight: 4, opacity: 0.8, dashArray: leg.vehicle === 'ship' ? '8 5' : undefined, smoothFactor: 0 }).addTo(group);
+      L.polyline(path, { color: '#2563eb', weight: 4, opacity: 0.8, dashArray: leg.vehicle === 'ship' ? '8 5' : undefined, smoothFactor: 0 }).addTo(group);
       for (const section of leg.road?.trafficSections ?? []) {
         L.polyline(path.slice(section.startIndex, section.endIndex + 1), { color: TRAFFIC_COLORS[section.severity], weight: 6, smoothFactor: 0 }).addTo(group);
       }
@@ -183,7 +187,7 @@ export default function JourneyMap() {
     return () => { group.remove(); };
   }, [map, legs, plan, optionKey, animationReady, followStages, road, controlsHeight, summaryOpen]);
 
-  useEffect(() => { usePlayback.getState().setProgress(0); usePlayback.getState().setPlaying(true); }, [plan, optionKey]);
+  useEffect(() => { if (plan) { usePlayback.getState().setProgress(0); usePlayback.getState().setPlaying(true); } }, [plan, optionKey]);
   useEffect(() => {
     if (!animationReady) return;
     let frame = 0, previous = 0;
@@ -207,16 +211,18 @@ export default function JourneyMap() {
         icon: (() => {
           const truck = stage.leg.vehicle === 'truck', size = truck ? TRUCK_MODEL_SIZE : SHIP_MODEL_SIZE;
           return L.divIcon({ className: 'journey-model-3d', html: truck ? truckModelMarkup() : shipModelMarkup(), iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
-        })() }).addTo(map);
+        })() }).addTo(map).bindTooltip('Mô phỏng', { permanent: true, direction: 'bottom', offset: [0, 18], className: 'simulation-marker-label' });
       lastVehicle.current = stage.leg.vehicle;
     } else marker.current.setLatLng([at.coord[1], at.coord[0]]);
     const heading = marker.current.getElement()?.querySelector<HTMLElement>('.vehicle-heading');
-    if (heading) heading.style.transform = `rotateX(48deg) rotateZ(${at.bearing}deg)`;
-  }, [map, stage, animationReady]);
+    if (heading) heading.style.transform = `rotateX(${view3d ? 48 : 0}deg) rotateZ(${at.bearing}deg)`;
+  }, [map, stage, animationReady, view3d]);
 
   const source = option?.roadDirections?.provider === 'osrm' ? 'OSRM' : 'TomTom';
   return <div className="relative isolate h-full w-full bg-well">
     <div ref={holder} className="h-full w-full" aria-label="Bản đồ hành trình xe tải và tàu biển" />
+    <AisLayer map={map} active={!road && formMode === 'sea'} flat={!view3d} plannedPath={plannedPath} />
+    <div className="map-mode-buttons" aria-label="Chế độ hiển thị bản đồ"><button className={!view3d ? 'active' : ''} aria-pressed={!view3d} onClick={() => useAppStore.getState().set({ view3d: false })}>2D</button><button className={view3d ? 'active' : ''} aria-pressed={view3d} title="Mô hình phương tiện 3D trên cùng tuyến bản đồ" onClick={() => useAppStore.getState().set({ view3d: true })}>3D</button></div>
     <section ref={summary} className="journey-summary" data-expanded={summaryOpen} aria-label="Thông tin hành trình">
       <button className="btn !text-xs" aria-expanded={summaryOpen} aria-controls="journey-summary-details" onClick={() => setSummaryOpen((open) => !open)}>{summaryOpen ? '✕ Ẩn thông tin' : 'ⓘ Thông tin hành trình'}</button>
       <div id="journey-summary-details" hidden={!summaryOpen}>
@@ -233,6 +239,7 @@ export default function JourneyMap() {
       {!road && plan && option && ((option.pol && option.pol.country !== plan.seller.country) || (option.pod && option.pod.country !== plan.buyer.country)) && <p className="mt-1 text-xs font-semibold text-amber-700">Có chặng xe qua biên giới do chọn cảng nước khác. Cần xác nhận cửa khẩu, quyền quá cảnh và chi phí thủ tục.</p>}
       {!!legs.length && <SimulationReadout departureTime={departureTime} elapsedSeconds={stage?.elapsedSeconds ?? 0} totalSeconds={animationReady ? stage?.totalSeconds ?? NaN : NaN}
         legLabel={stage?.leg.label ?? '—'} status={status} estimated={!road} forecast={legs.some((l) => l.forecast)} children={!road ? <p>Giờ đến theo thời lượng các chặng; chưa gồm chờ chuyến và bốc dỡ ở cảng.</p> : undefined} />}
+      {!road && formMode === 'sea' && <AisReadout simulationTime={Date.parse(departureTime ?? '') + (stage?.elapsedSeconds ?? 0) * 1000} />}
       <div className="journey-legend mt-1 flex flex-wrap gap-x-3 text-xs" title="Màu giao thông hiện tại"><span>🟢 Thông thoáng</span><span>🟠 Chậm</span><span>🔴 Kẹt xe</span><span>🔵 Tuyến đã chọn</span></div>
 
       </div>

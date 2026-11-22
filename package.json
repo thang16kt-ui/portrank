@@ -37,6 +37,7 @@
     "read-excel-file": "^9.3.17",
     "recharts": "^3.10.1",
     "searoute-js": "^0.1.0",
+    "ws": "^8.23.0",
     "zustand": "^5.1.0"
   },
   "devDependencies": {

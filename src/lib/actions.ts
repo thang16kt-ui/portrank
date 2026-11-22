@@ -12,6 +12,7 @@ import { trackOf, type Track } from './track';
 import { OFFICIAL_SOURCES } from './tariffSources';
 import { fetchDcsaSchedules } from './dcsa';
 import { CURATED_CHARGES, CURATED_MEASURES, curatedTariffProvider } from '../data/curated';
+import { termsForMode } from '../config/incoterms';
 import { departureIso } from './simulation';
 
 export function planInputOf(f: FormState): PlanInput | null {
@@ -19,9 +20,9 @@ export function planInputOf(f: FormState): PlanInput | null {
   return {
     role: f.role, mine: f.mine, partner: f.partner, mode: f.mode,
     shipment: { cargo: f.cargo, mode: f.shipMode, container: f.container, quantity: f.quantity, cbm: f.cbm, weightKg: f.weightKg, woodPallet: f.woodPallet },
-    goodsValue: f.goodsValue, valueTerm: f.valueTerm, hs: f.hs, origin: f.origin, hasCo: f.hasCo, readyDate: f.readyDate,
+    goodsValue: f.goodsValue, valueTerm: f.valueTerm, priceIncludes: f.priceIncludes, namedDeliveryPlace: f.namedDeliveryPlace, basicTaxesOnly: true, hs: f.hs, origin: f.origin || (f.coStatus !== undefined ? 'ZZ' : ''), hasCo: f.hasCo && !!f.fta && !!f.origin, readyDate: f.readyDate,
     customsDate: f.customsDate || '', fta: f.hasCo ? f.fta || '' : '', company: f.company || '',
-    dutyQty: { units: f.dutyUnits ?? 0, netKg: f.netKg ?? 0, liters: f.dutyLiters ?? 0 },
+    dutyQty: { units: ['Kg', 'Lít'].includes(f.productUnit ?? '') ? 0 : f.dutyUnits ?? 0, netKg: f.netKg || (f.productUnit === 'Kg' ? f.dutyUnits : 0), liters: f.dutyLiters || (f.productUnit === 'Lít' ? f.dutyUnits : 0) },
     radiusKm: f.radiusKm, avoidRedSea: f.avoidRedSea, avoidPanama: f.avoidPanama, carriers: f.carriers,
     roadDepartureTime: departureIso(f.roadDepartureTime),
     roadVia: f.mode === 'road' ? f.roadVia ?? undefined : undefined,
@@ -36,9 +37,9 @@ export function inputFingerprint(f: FormState): string {
   const p = (x: FormState['mine']) => (x ? [x.kind, x.country, x.label, x.coord?.map((c) => c.toFixed(4)).join(',')].join('|') : '');
   return JSON.stringify([
     f.role, p(f.mine), p(f.partner), f.mode, f.cargo, f.shipMode, f.container, f.quantity, f.cbm, f.weightKg, f.woodPallet, f.goodsValue, f.valueTerm,
-    f.hs.replace(/\D/g, ''), f.origin, f.hasCo, f.hasCo ? f.fta ?? '' : '', f.customsDate ?? '', f.company ?? '', f.dutyUnits, f.netKg, f.dutyLiters, f.readyDate,
+    f.productUnit ?? '', f.hs.replace(/\D/g, ''), f.origin, f.hasCo, f.hasCo ? f.fta ?? '' : '', f.customsDate ?? '', f.company ?? '', f.dutyUnits, f.netKg, f.dutyLiters, f.readyDate,
     f.radiusKm, f.avoidRedSea, f.avoidPanama, [...f.carriers].sort(),
-    f.roadDepartureTime ?? '',
+    f.priceIncludes ?? null, f.namedDeliveryPlace ?? '', f.roadDepartureTime ?? '',
     f.mode === 'road' ? p(f.roadVia ?? null) : '',
   ]);
 }
@@ -61,6 +62,7 @@ export async function runPlan(opts: { keepSelection?: boolean } = {}) {
     app.showToast('Nhập điểm của bên bạn và bên đối tác trước');
     return;
   }
+  if (app.termNeedsSelection || !termsForMode(f.mode).includes(f.term)) { app.showToast('Chọn lại Incoterm phù hợp với phương thức vận chuyển.'); return; }
   const seq = ++runSeq;
   // ảnh chụp đầu vào bất biến cho lần tính này
   const snapshot: FormState = JSON.parse(JSON.stringify(f));
@@ -110,10 +112,11 @@ export function useRanked(): RankedOption[] {
   const weights = useAppStore((s) => s.weights);
   const basis = useAppStore((s) => s.costBasis);
   const destBySeller = useAppStore((s) => s.destChargesBySeller);
+  const invalid = useAppStore((s) => s.termNeedsSelection);
   const simulated = useDataStore((s) => s.simulatedMetrics);
   return useMemo(
-    () => (plan ? rankOptions(plan.options, term, plan.input.role, weights, basis, { destChargesBySeller: destBySeller }, { simulated }) : []),
-    [plan, term, weights, basis, destBySeller, simulated],
+    () => (plan && !invalid ? rankOptions(plan.options, term, plan.input.role, weights, basis, { destChargesBySeller: destBySeller }, { simulated }) : []),
+    [plan, term, weights, basis, destBySeller, simulated, invalid],
   );
 }
 

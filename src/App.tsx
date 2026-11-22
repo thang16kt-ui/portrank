@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { useDataStore } from './store/useDataStore';
 import AllIncotermsModal from './components/AllIncotermsModal';
 import DetailDrawer from './components/DetailDrawer';
@@ -7,6 +7,8 @@ import IncotermExplainer from './components/IncotermExplainer';
 import PortCard from './components/PortCard';
 import ResultPanel from './components/ResultPanel';
 import Sidebar from './components/Sidebar';
+import PlannerRail from './components/PlannerRail';
+import { clamp, usePlannerLayout } from './store/usePlannerLayout';
 import MapBoundary from './components/map/MapBoundary';
 import RoadMap from './components/map/RoadMap';
 import JourneyMap from './components/map/JourneyMap';
@@ -18,57 +20,42 @@ import TariffTablePage from './pages/TariffTablePage';
 import { useAppStore } from './store/useAppStore';
 
 function Planner() {
-  const sheetOpen = useAppStore((s) => s.sheetOpen);
-  const set = useAppStore((s) => s.set);
   const portView = useAppStore((s) => s.portView);
-  // Keep an existing Google road result on a Google map while a new sea request is still loading.
   const mode = useAppStore((s) => s.plan?.input.mode === 'road' ? 'road' : s.form.mode);
-  const [collapsed, setCollapsed] = useState(false);
-  const hidePanel = collapsed || !!portView;
-  return (
-    <div className="flex min-h-0 flex-1 max-[899px]:block max-[899px]:overflow-y-auto">
-      {/* Bảng nhập dọc 380px – dưới 900px thành bottom sheet */}
-      <aside
-        className={`w-[380px] shrink-0 border-r border-line bg-ink max-[899px]:fixed max-[899px]:inset-x-0 max-[899px]:bottom-0 max-[899px]:z-50 max-[899px]:max-h-[82vh] max-[899px]:w-auto max-[899px]:rounded-t-2xl max-[899px]:border-t max-[899px]:border-r-0 max-[899px]:shadow-[0_-12px_40px_rgba(0,0,0,.6)] max-[899px]:transition-transform ${sheetOpen ? '' : 'max-[899px]:translate-y-full'}`}
-      >
-        <div className="hidden items-center justify-between border-b border-line px-3 py-2 max-[899px]:flex">
-          <span className="text-[13px] font-semibold text-fg">Nhập thông tin</span>
-          <button className="btn !px-2 !py-0.5" onClick={() => set({ sheetOpen: false })}>✕</button>
-        </div>
-        <div className="h-full max-[899px]:h-auto max-[899px]:max-h-[calc(82vh-40px)] max-[899px]:overflow-y-auto">
-          <Sidebar />
-        </div>
-      </aside>
-      <main className="flex min-w-0 flex-1 flex-col max-[899px]:block">
-        <div className="relative min-h-0 flex-1 max-[899px]:h-[52vh]">
-          {/* Một bản đồ duy nhất: hành trình xe – tàu – xe (đường bộ dùng cùng bản đồ, hoặc Google khi nguồn là Google) */}
-          {mode === 'road' ? <RoadMap /> : <MapBoundary key="journey" webgl={false}><JourneyMap /></MapBoundary>}
-          <div className="pointer-events-none absolute inset-0">
-            <IncotermExplainer />
-            <PortCard />
-            <div className="pointer-events-auto"><DetailDrawer /></div>
-          </div>
-        </div>
-        {!portView && (
-          <button
-            className="hidden h-4 w-full shrink-0 items-center justify-center border-t border-line bg-panel text-[9px] leading-none text-mute hover:text-fg min-[900px]:flex"
-            onClick={() => setCollapsed(!collapsed)}
-            title={collapsed ? 'Mở bảng kết quả' : 'Thu gọn bảng kết quả'}
-          >
-            {collapsed ? '▲ Bảng kết quả' : '▼'}
-          </button>
-        )}
-        <div className={`shrink-0 bg-ink min-[900px]:h-[43%] min-[900px]:max-h-[430px] min-[900px]:min-h-[300px] ${hidePanel ? 'min-[900px]:hidden' : ''} max-[899px]:pb-16`}>
-          <ResultPanel />
-        </div>
-      </main>
-      {!sheetOpen && (
-        <button className="fixed right-3 bottom-3 z-40 hidden rounded-full btn-primary px-4 py-2.5 text-[13px] font-bold shadow-xl max-[899px]:block" onClick={() => set({ sheetOpen: true })}>
-          ✎ Nhập thông tin
-        </button>
-      )}
-    </div>
-  );
+  const layout = usePlannerLayout();
+  const [viewport, setViewport] = useState({ width: window.innerWidth, height: window.innerHeight });
+  useEffect(() => {
+    const resize = () => setViewport({ width: window.innerWidth, height: window.innerHeight });
+    window.addEventListener('resize', resize); return () => window.removeEventListener('resize', resize);
+  }, []);
+  const paneWidth = clamp(layout.panelWidth, 300, Math.max(300, viewport.width - 500));
+  const resultHeight = clamp(layout.resultHeight, 180, Math.max(180, viewport.height - 330));
+  return <div className={`planner-workspace ${layout.panel ? 'has-input' : ''}`} style={{ '--input-width': `${paneWidth}px`, '--result-height': `${resultHeight}px` } as CSSProperties}>
+    <PlannerRail />
+    {layout.panel && <aside className="planner-input" aria-label={layout.panel === 'cargo' ? 'Nhập thông tin hàng hóa' : 'Tuyến và điều kiện'}>
+      <header><h1>{layout.panel === 'cargo' ? 'Thông tin hàng hóa' : 'Tuyến & điều kiện'}</h1><button className="btn" aria-label="Đóng khung nhập" onClick={() => layout.open(null)}>✕</button></header>
+      <Sidebar section={layout.panel} />
+      <div className="planner-divider-vertical" role="separator" tabIndex={0} aria-label="Chiều rộng khung nhập" aria-orientation="vertical" aria-valuemin={300} aria-valuemax={Math.max(300, viewport.width - 500)} aria-valuenow={Math.round(paneWidth)}
+        onKeyDown={(e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); layout.resizePanel(paneWidth + (e.key === 'ArrowLeft' ? -20 : 20)); } }}
+        onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); }}
+        onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) layout.resizePanel(clamp(e.clientX - (e.currentTarget.parentElement?.getBoundingClientRect().left ?? 60), 300, Math.max(300, viewport.width - 500))); }}
+        onPointerUp={(e) => e.currentTarget.releasePointerCapture(e.pointerId)} title="Kéo để chỉnh chiều rộng"><span /></div>
+    </aside>}
+    <main className="planner-main">
+      <div className="planner-map">
+        {mode === 'road' ? <RoadMap /> : <MapBoundary key="journey" webgl={false}><JourneyMap /></MapBoundary>}
+        <div className="pointer-events-none absolute inset-0"><IncotermExplainer /><PortCard /><div className="pointer-events-auto"><DetailDrawer /></div></div>
+      </div>
+      {!portView && <>
+        <div className="planner-divider-horizontal" role="separator" tabIndex={0} aria-label="Chiều cao bảng kết quả" aria-orientation="horizontal" aria-valuemin={180} aria-valuemax={Math.max(180, viewport.height - 330)} aria-valuenow={Math.round(resultHeight)}
+          onKeyDown={(e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); layout.resizeResults(resultHeight + (e.key === 'ArrowUp' ? 20 : -20)); } }}
+          onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); }}
+          onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) layout.resizeResults(clamp((e.currentTarget.parentElement?.getBoundingClientRect().bottom ?? viewport.height) - e.clientY, 180, Math.max(180, viewport.height - 330))); }}
+          onPointerUp={(e) => e.currentTarget.releasePointerCapture(e.pointerId)} title="Kéo để chỉnh chiều cao bảng kết quả"><span /></div>
+        <div className="planner-results"><ResultPanel /></div>
+      </>}
+    </main>
+  </div>;
 }
 
 export default function App() {

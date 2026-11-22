@@ -83,9 +83,12 @@ export default function IncotermCard({ plan, option }: { plan: Plan | null; opti
   const set = useAppStore((s) => s.set);
   const def = INCOTERMS[term];
   const names = placeNamesOf(plan, option);
-  const place = names ? namedPlace(term, names) : '';
+  const deliveryPlace = useAppStore((s) => s.form.namedDeliveryPlace);
+  const invalid = useAppStore((s) => s.termNeedsSelection);
+  const place = deliveryPlace || (names ? namedPlace(term, names) : '');
   const placeKind = def.place === 'origin' || def.place === 'pol' ? 'địa điểm giao hàng' : 'nơi đến';
   const curMode = option?.mode ?? mode;
+  if (invalid) return <div className="input-warning"><strong>Chọn lại Incoterm</strong><p>Điều kiện {term} không phù hợp với {mode === 'road' ? 'đường bộ' : 'phương thức đã chọn'}. Mở Tuyến & điều kiện để chọn lại trước khi tính.</p></div>;
   return (
     <div className="flex h-full min-w-0 flex-col">
       <div className="flex items-start justify-between gap-2">

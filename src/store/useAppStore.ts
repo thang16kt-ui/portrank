@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { SEA_ONLY_EQUIVALENT, termsForMode } from '../config/incoterms';
+import { termsForMode } from '../config/incoterms';
 import { WEIGHT_PRESETS, type Weights } from '../config/weights';
 import type { Plan } from '../lib/plan';
 import type { DcsaFetchResult } from '../lib/dcsa';
@@ -39,6 +39,12 @@ export interface FormState {
   company: string;
   goodsValue: number;
   valueTerm: Incoterm;
+  /** Explicit costs already included in entered goods value; undefined preserves legacy saved quotes. */
+  priceIncludes?: number[];
+  coStatus?: 'no' | 'unknown' | 'yes';
+  goodsCondition?: string;
+  productUnit?: string;
+  namedDeliveryPlace?: string;
   readyDate: string;
   /** Local datetime input; converted to RFC3339 before requesting road directions. Empty = now. */
   roadDepartureTime: string;
@@ -106,7 +112,8 @@ export const DEFAULT_FORM: FormState = {
   customsDate: '',
   company: '',
   goodsValue: 0,
-  valueTerm: 'FOB',
+  valueTerm: 'EXW',
+  priceIncludes: [], coStatus: 'unknown', goodsCondition: 'new', productUnit: 'Cái', namedDeliveryPlace: '',
   readyDate: today(),
   roadDepartureTime: '',
   roadVia: null,
@@ -156,6 +163,7 @@ interface AppState {
   toast: string | null;
   saved: SavedPlan[];
   sheetOpen: boolean;
+  termNeedsSelection: boolean;
 
   setPage: (p: Page) => void;
   setForm: (patch: Partial<FormState>) => void;
@@ -202,6 +210,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   toast: null,
   saved: loadSaved(),
   sheetOpen: true,
+  termNeedsSelection: false,
 
   setPage: (page) => set({ page }),
   setForm: (patch) =>
@@ -210,22 +219,18 @@ export const useAppStore = create<AppState>((set, get) => ({
       if (patch.cargo === 'reefer') form.container = '40RF';
       if (patch.cargo && patch.cargo !== 'reefer' && form.container === '40RF') form.container = '40HC';
       if (patch.container === '40RF') form.cargo = 'reefer';
-      return { form };
+      return { form, termNeedsSelection: !termsForMode(form.mode).includes(form.term) };
     }),
   setMode: (mode) =>
     set((s) => {
-      let term = s.form.term, notice: string | null = null;
-      if (!termsForMode(mode).includes(term)) {
-        const eq = SEA_ONLY_EQUIVALENT[term] ?? 'FCA';
-        notice = `${term} chỉ dùng cho đường biển – đã chuyển sang điều kiện tương đương ${eq}.`;
-        term = eq;
-      }
-      return { form: { ...s.form, mode, term }, notice, scheduleId: null };
+      const invalid = !termsForMode(mode).includes(s.form.term);
+      return { form: { ...s.form, mode }, termNeedsSelection: invalid,
+        notice: invalid ? `${s.form.term} không phù hợp với đường bộ. Vui lòng chọn lại Incoterm.` : null, scheduleId: null };
     }),
-  setTerm: (term, opts) => set((s) => ({ form: { ...s.form, term }, notice: null, explainerOpen: opts?.silent || !useDataStore.getState().explainerAutoplay ? s.explainerOpen : true })),
+  setTerm: (term, opts) => set((s) => ({ form: { ...s.form, term }, termNeedsSelection: !termsForMode(s.form.mode).includes(term), notice: termsForMode(s.form.mode).includes(term) ? null : `${term} không phù hợp với phương thức vận chuyển. Vui lòng chọn lại.`, explainerOpen: opts?.silent || !useDataStore.getState().explainerAutoplay ? s.explainerOpen : true })),
   setPriority: (priority) => set((s) => ({ form: { ...s.form, priority }, weights: WEIGHT_PRESETS[priority], weightsCustom: false })),
   setWeight: (k, v) => set((s) => ({ weights: { ...s.weights, [k]: v }, weightsCustom: true })),
-  set: (patch) => set(patch),
+  set: (patch) => set(() => patch.form ? { ...patch, termNeedsSelection: !termsForMode(patch.form.mode).includes(patch.form.term) } : patch),
   select: (selectedKey) => set((s) => ({ selectedKey, scheduleId: null, follow: false, portView: selectedKey ? s.portView : null })),
   showToast: (toast) => {
     clearTimeout(toastTimer);
@@ -262,7 +267,7 @@ interface PlaybackState {
 
 export const usePlayback = create<PlaybackState>((set) => ({
   progress: 0,
-  playing: true,
+  playing: false,
   speed: 0.1,
   setProgress: (progress) => set({ progress: Math.max(0, Math.min(1, progress)) }),
   setPlaying: (playing) => set({ playing }),
