@@ -2,7 +2,7 @@
  "country": "GB",
  "source": "HMRC – UK Trade Tariff",
  "sourceUrl": "https://www.trade-tariff.service.gov.uk/",
- "fetchedAt": "2026-11-17T15:45:50.708Z",
+ "fetchedAt": "2026-12-01T21:35:32.995Z",
  "lines": [
   {
    "code": "6109100010",
