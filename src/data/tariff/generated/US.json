@@ -2,8 +2,8 @@
  "country": "US",
  "source": "USITC – Harmonized Tariff Schedule",
  "sourceUrl": "https://hts.usitc.gov/",
- "release": "2026HTSRev23",
- "fetchedAt": "2026-11-17T15:45:21.539Z",
+ "release": "2026HTSRev24",
+ "fetchedAt": "2026-12-15T23:29:02.876Z",
  "lines": [
   {
    "code": "61091000",
@@ -16,7 +16,7 @@
      "pct": 16.5,
      "specific": false,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -30,7 +30,7 @@
      "agreement": "US–Australia FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -44,7 +44,7 @@
      "agreement": "US–Bahrain FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -58,7 +58,7 @@
      "agreement": "US–Chile FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -72,7 +72,7 @@
      "agreement": "US–Colombia TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -86,7 +86,7 @@
      "agreement": "US–Israel FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -100,7 +100,7 @@
      "agreement": "US–Jordan FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -114,7 +114,7 @@
      "agreement": "KORUS FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -128,7 +128,7 @@
      "agreement": "US–Morocco FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -142,7 +142,7 @@
      "agreement": "US–Oman FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -161,7 +161,7 @@
      "agreement": "CAFTA-DR",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -175,7 +175,7 @@
      "agreement": "US–Panama TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -189,7 +189,7 @@
      "agreement": "US–Peru TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -204,7 +204,7 @@
      "agreement": "USMCA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -218,7 +218,7 @@
      "agreement": "US–Singapore FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -233,7 +233,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": [
@@ -306,7 +306,7 @@
      "pct": 0,
      "specific": false,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -321,7 +321,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": [
@@ -362,7 +362,7 @@
      "pct": 0,
      "specific": false,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -377,7 +377,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": []
@@ -393,7 +393,7 @@
      "pct": 0,
      "specific": false,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -408,7 +408,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": []
@@ -424,7 +424,7 @@
      "pct": 0,
      "specific": false,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -439,7 +439,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": [
@@ -472,7 +472,7 @@
      "pct": 10.5,
      "specific": false,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -486,7 +486,7 @@
      "agreement": "US–Australia FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -500,7 +500,7 @@
      "agreement": "US–Bahrain FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -514,7 +514,7 @@
      "agreement": "US–Chile FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -528,7 +528,7 @@
      "agreement": "US–Colombia TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -542,7 +542,7 @@
      "agreement": "US–Israel FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -556,7 +556,7 @@
      "agreement": "US–Jordan FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -570,7 +570,7 @@
      "agreement": "KORUS FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -584,7 +584,7 @@
      "agreement": "US–Morocco FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -598,7 +598,7 @@
      "agreement": "US–Oman FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -617,7 +617,7 @@
      "agreement": "CAFTA-DR",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -631,7 +631,7 @@
      "agreement": "US–Panama TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -645,7 +645,7 @@
      "agreement": "US–Peru TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -660,7 +660,7 @@
      "agreement": "USMCA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -674,7 +674,7 @@
      "agreement": "US–Singapore FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -689,7 +689,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": [
@@ -718,7 +718,7 @@
      "pct": 7.5,
      "specific": false,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -732,7 +732,7 @@
      "agreement": "US–Australia FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -746,7 +746,7 @@
      "agreement": "US–Bahrain FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -760,7 +760,7 @@
      "agreement": "US–Chile FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -774,7 +774,7 @@
      "agreement": "US–Colombia TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -788,7 +788,7 @@
      "agreement": "US–Israel FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -802,7 +802,7 @@
      "agreement": "US–Jordan FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -816,7 +816,7 @@
      "agreement": "KORUS FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -830,7 +830,7 @@
      "agreement": "US–Morocco FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -844,7 +844,7 @@
      "agreement": "US–Oman FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -863,7 +863,7 @@
      "agreement": "CAFTA-DR",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -877,7 +877,7 @@
      "agreement": "US–Panama TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -891,7 +891,7 @@
      "agreement": "US–Peru TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -906,7 +906,7 @@
      "agreement": "USMCA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -920,7 +920,7 @@
      "agreement": "US–Singapore FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -935,7 +935,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": [
@@ -964,7 +964,7 @@
      "pct": 37.5,
      "specific": false,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -978,7 +978,7 @@
      "agreement": "US–Australia FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -992,7 +992,7 @@
      "agreement": "US–Bahrain FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1006,7 +1006,7 @@
      "agreement": "US–Chile FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1020,7 +1020,7 @@
      "agreement": "US–Colombia TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1034,7 +1034,7 @@
      "agreement": "US–Israel FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1048,7 +1048,7 @@
      "agreement": "US–Jordan FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1062,7 +1062,7 @@
      "agreement": "KORUS FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1076,7 +1076,7 @@
      "agreement": "US–Morocco FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1090,7 +1090,7 @@
      "agreement": "US–Oman FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1109,7 +1109,7 @@
      "agreement": "CAFTA-DR",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1123,7 +1123,7 @@
      "agreement": "US–Panama TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1137,7 +1137,7 @@
      "agreement": "US–Peru TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1152,7 +1152,7 @@
      "agreement": "USMCA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1166,7 +1166,7 @@
      "agreement": "US–Singapore FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -1181,7 +1181,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": []
@@ -1197,7 +1197,7 @@
      "pct": 7.5,
      "specific": false,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1211,7 +1211,7 @@
      "agreement": "US–Australia FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1225,7 +1225,7 @@
      "agreement": "US–Bahrain FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1239,7 +1239,7 @@
      "agreement": "US–Chile FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1253,7 +1253,7 @@
      "agreement": "US–Colombia TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1267,7 +1267,7 @@
      "agreement": "US–Israel FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1281,7 +1281,7 @@
      "agreement": "US–Jordan FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1295,7 +1295,7 @@
      "agreement": "KORUS FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1309,7 +1309,7 @@
      "agreement": "US–Morocco FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1323,7 +1323,7 @@
      "agreement": "US–Oman FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1342,7 +1342,7 @@
      "agreement": "CAFTA-DR",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1356,7 +1356,7 @@
      "agreement": "US–Panama TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1370,7 +1370,7 @@
      "agreement": "US–Peru TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1385,7 +1385,7 @@
      "agreement": "USMCA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1399,7 +1399,7 @@
      "agreement": "US–Singapore FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -1414,7 +1414,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": [
@@ -1443,7 +1443,7 @@
      "pct": 48,
      "specific": false,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1457,7 +1457,7 @@
      "agreement": "US–Australia FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1471,7 +1471,7 @@
      "agreement": "US–Bahrain FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1485,7 +1485,7 @@
      "agreement": "US–Chile FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1499,7 +1499,7 @@
      "agreement": "US–Colombia TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1513,7 +1513,7 @@
      "agreement": "US–Israel FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1527,7 +1527,7 @@
      "agreement": "US–Jordan FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1541,7 +1541,7 @@
      "agreement": "KORUS FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1555,7 +1555,7 @@
      "agreement": "US–Morocco FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1569,7 +1569,7 @@
      "agreement": "US–Oman FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1588,7 +1588,7 @@
      "agreement": "CAFTA-DR",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1602,7 +1602,7 @@
      "agreement": "US–Panama TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1616,7 +1616,7 @@
      "agreement": "US–Peru TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1631,7 +1631,7 @@
      "agreement": "USMCA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1645,7 +1645,7 @@
      "agreement": "US–Singapore FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -1660,7 +1660,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": []
@@ -1676,7 +1676,7 @@
      "pct": 7.5,
      "specific": false,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1690,7 +1690,7 @@
      "agreement": "US–Australia FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1704,7 +1704,7 @@
      "agreement": "US–Bahrain FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1718,7 +1718,7 @@
      "agreement": "US–Chile FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1732,7 +1732,7 @@
      "agreement": "US–Colombia TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1746,7 +1746,7 @@
      "agreement": "US–Israel FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1760,7 +1760,7 @@
      "agreement": "US–Jordan FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1774,7 +1774,7 @@
      "agreement": "KORUS FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1788,7 +1788,7 @@
      "agreement": "US–Morocco FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1802,7 +1802,7 @@
      "agreement": "US–Oman FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1821,7 +1821,7 @@
      "agreement": "CAFTA-DR",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1835,7 +1835,7 @@
      "agreement": "US–Panama TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1849,7 +1849,7 @@
      "agreement": "US–Peru TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1864,7 +1864,7 @@
      "agreement": "USMCA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1878,7 +1878,7 @@
      "agreement": "US–Singapore FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -1893,7 +1893,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": [
@@ -1922,7 +1922,7 @@
      "pct": 37.5,
      "specific": false,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1936,7 +1936,7 @@
      "agreement": "US–Australia FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1950,7 +1950,7 @@
      "agreement": "US–Bahrain FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1964,7 +1964,7 @@
      "agreement": "US–Chile FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1978,7 +1978,7 @@
      "agreement": "US–Colombia TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -1992,7 +1992,7 @@
      "agreement": "US–Israel FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2006,7 +2006,7 @@
      "agreement": "US–Jordan FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2020,7 +2020,7 @@
      "agreement": "KORUS FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2034,7 +2034,7 @@
      "agreement": "US–Morocco FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2048,7 +2048,7 @@
      "agreement": "US–Oman FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2067,7 +2067,7 @@
      "agreement": "CAFTA-DR",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2081,7 +2081,7 @@
      "agreement": "US–Panama TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2095,7 +2095,7 @@
      "agreement": "US–Peru TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2110,7 +2110,7 @@
      "agreement": "USMCA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2124,7 +2124,7 @@
      "agreement": "US–Singapore FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -2139,7 +2139,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": [
@@ -2168,7 +2168,7 @@
      "pct": 7.5,
      "specific": false,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2182,7 +2182,7 @@
      "agreement": "US–Australia FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2196,7 +2196,7 @@
      "agreement": "US–Bahrain FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2210,7 +2210,7 @@
      "agreement": "US–Chile FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2224,7 +2224,7 @@
      "agreement": "US–Colombia TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2238,7 +2238,7 @@
      "agreement": "US–Israel FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2252,7 +2252,7 @@
      "agreement": "US–Jordan FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2266,7 +2266,7 @@
      "agreement": "KORUS FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2280,7 +2280,7 @@
      "agreement": "US–Morocco FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2294,7 +2294,7 @@
      "agreement": "US–Oman FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2313,7 +2313,7 @@
      "agreement": "CAFTA-DR",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2327,7 +2327,7 @@
      "agreement": "US–Panama TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2341,7 +2341,7 @@
      "agreement": "US–Peru TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2356,7 +2356,7 @@
      "agreement": "USMCA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2370,7 +2370,7 @@
      "agreement": "US–Singapore FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -2385,7 +2385,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": [
@@ -2414,7 +2414,7 @@
      "pct": 12.5,
      "specific": false,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2428,7 +2428,7 @@
      "agreement": "US–Australia FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2442,7 +2442,7 @@
      "agreement": "US–Bahrain FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2456,7 +2456,7 @@
      "agreement": "US–Chile FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2470,7 +2470,7 @@
      "agreement": "US–Colombia TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2484,7 +2484,7 @@
      "agreement": "US–Israel FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2498,7 +2498,7 @@
      "agreement": "US–Jordan FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2512,7 +2512,7 @@
      "agreement": "KORUS FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2526,7 +2526,7 @@
      "agreement": "US–Morocco FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2540,7 +2540,7 @@
      "agreement": "US–Oman FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2559,7 +2559,7 @@
      "agreement": "CAFTA-DR",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2573,7 +2573,7 @@
      "agreement": "US–Panama TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2587,7 +2587,7 @@
      "agreement": "US–Peru TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2602,7 +2602,7 @@
      "agreement": "USMCA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2616,7 +2616,7 @@
      "agreement": "US–Singapore FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -2631,7 +2631,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": [
@@ -2660,7 +2660,7 @@
      "pct": 37.5,
      "specific": true,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2674,7 +2674,7 @@
      "agreement": "US–Australia FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2688,7 +2688,7 @@
      "agreement": "US–Bahrain FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2702,7 +2702,7 @@
      "agreement": "US–Chile FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2716,7 +2716,7 @@
      "agreement": "US–Colombia TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2730,7 +2730,7 @@
      "agreement": "US–Israel FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2744,7 +2744,7 @@
      "agreement": "US–Jordan FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2758,7 +2758,7 @@
      "agreement": "KORUS FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2772,7 +2772,7 @@
      "agreement": "US–Morocco FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2786,7 +2786,7 @@
      "agreement": "US–Oman FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2805,7 +2805,7 @@
      "agreement": "CAFTA-DR",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2819,7 +2819,7 @@
      "agreement": "US–Panama TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2833,7 +2833,7 @@
      "agreement": "US–Peru TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2848,7 +2848,7 @@
      "agreement": "USMCA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2862,7 +2862,7 @@
      "agreement": "US–Singapore FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -2877,7 +2877,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": [
@@ -2906,7 +2906,7 @@
      "pct": 7.5,
      "specific": false,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2920,7 +2920,7 @@
      "agreement": "US–Australia FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2934,7 +2934,7 @@
      "agreement": "US–Bahrain FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2948,7 +2948,7 @@
      "agreement": "US–Chile FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2962,7 +2962,7 @@
      "agreement": "US–Colombia TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2976,7 +2976,7 @@
      "agreement": "US–Israel FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -2990,7 +2990,7 @@
      "agreement": "US–Jordan FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3004,7 +3004,7 @@
      "agreement": "KORUS FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3018,7 +3018,7 @@
      "agreement": "US–Morocco FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3032,7 +3032,7 @@
      "agreement": "US–Oman FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3051,7 +3051,7 @@
      "agreement": "CAFTA-DR",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3065,7 +3065,7 @@
      "agreement": "US–Panama TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3079,7 +3079,7 @@
      "agreement": "US–Peru TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3094,7 +3094,7 @@
      "agreement": "USMCA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3108,7 +3108,7 @@
      "agreement": "US–Singapore FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -3123,7 +3123,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": [
@@ -3152,7 +3152,7 @@
      "pct": 12.5,
      "specific": false,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3166,7 +3166,7 @@
      "agreement": "US–Australia FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3180,7 +3180,7 @@
      "agreement": "US–Bahrain FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3194,7 +3194,7 @@
      "agreement": "US–Chile FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3208,7 +3208,7 @@
      "agreement": "US–Colombia TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3222,7 +3222,7 @@
      "agreement": "US–Israel FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3236,7 +3236,7 @@
      "agreement": "US–Jordan FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3250,7 +3250,7 @@
      "agreement": "KORUS FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3264,7 +3264,7 @@
      "agreement": "US–Morocco FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3278,7 +3278,7 @@
      "agreement": "US–Oman FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3297,7 +3297,7 @@
      "agreement": "CAFTA-DR",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3311,7 +3311,7 @@
      "agreement": "US–Panama TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3325,7 +3325,7 @@
      "agreement": "US–Peru TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3340,7 +3340,7 @@
      "agreement": "USMCA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3354,7 +3354,7 @@
      "agreement": "US–Singapore FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -3369,7 +3369,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": [
@@ -3398,7 +3398,7 @@
      "pct": 20,
      "specific": true,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3412,7 +3412,7 @@
      "agreement": "US–Australia FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3426,7 +3426,7 @@
      "agreement": "US–Bahrain FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3440,7 +3440,7 @@
      "agreement": "US–Chile FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3454,7 +3454,7 @@
      "agreement": "US–Colombia TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3468,7 +3468,7 @@
      "agreement": "US–Israel FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3482,7 +3482,7 @@
      "agreement": "US–Jordan FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3496,7 +3496,7 @@
      "agreement": "KORUS FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3510,7 +3510,7 @@
      "agreement": "US–Morocco FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3524,7 +3524,7 @@
      "agreement": "US–Oman FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3543,7 +3543,7 @@
      "agreement": "CAFTA-DR",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3557,7 +3557,7 @@
      "agreement": "US–Panama TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3571,7 +3571,7 @@
      "agreement": "US–Peru TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3586,7 +3586,7 @@
      "agreement": "USMCA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3600,7 +3600,7 @@
      "agreement": "US–Singapore FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -3615,7 +3615,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": [
@@ -3644,7 +3644,7 @@
      "pct": 20,
      "specific": false,
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3658,7 +3658,7 @@
      "agreement": "US–Australia FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3672,7 +3672,7 @@
      "agreement": "US–Bahrain FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3686,7 +3686,7 @@
      "agreement": "US–Chile FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3700,7 +3700,7 @@
      "agreement": "US–Colombia TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3714,7 +3714,7 @@
      "agreement": "US–Israel FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3728,7 +3728,7 @@
      "agreement": "US–Jordan FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3742,7 +3742,7 @@
      "agreement": "KORUS FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3756,7 +3756,7 @@
      "agreement": "US–Morocco FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3770,7 +3770,7 @@
      "agreement": "US–Oman FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3789,7 +3789,7 @@
      "agreement": "CAFTA-DR",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3803,7 +3803,7 @@
      "agreement": "US–Panama TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3817,7 +3817,7 @@
      "agreement": "US–Peru TPA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3832,7 +3832,7 @@
      "agreement": "USMCA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "preferential",
@@ -3846,7 +3846,7 @@
      "agreement": "US–Singapore FTA",
      "proof": "Chứng từ xuất xứ theo hiệp định; khai mã SPI trên tờ khai CBP",
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     },
     {
      "kind": "mfn",
@@ -3861,7 +3861,7 @@
       "BY"
      ],
      "confidence": "official",
-     "source": "USITC HTS 2026HTSRev23"
+     "source": "USITC HTS 2026HTSRev24"
     }
    ],
    "children": [
@@ -3904,7 +3904,7 @@
    ],
    "note": "Except for products described in headings 9903.01.02, 9903.01.03, 9903.01.04 and 9903.01.05 articles the product of Mexico, as provided for in U.S. note 2(a) to this subchapter",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -3917,7 +3917,7 @@
    ],
    "note": "Potash that is a product of Mexico, as provided for in U.S. note 2(c) to this subchapter",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -3930,7 +3930,7 @@
    ],
    "note": "Except for products described in headings 9903.01.11, 9903.01.12, 9903.01.13, 9903.01.14 or 9903.01.15, articles the product of Canada, as provided for in U.S. note 2(j) to this subchapter",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -3943,7 +3943,7 @@
    ],
    "note": "Potash that is a product of Canada, as provided for in U.S. note 2(I) to this subchapter",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -3956,7 +3956,7 @@
    ],
    "note": "Except for products described in 9903.01.11, 9903.01.12, and 9903.01.14, articles the product of Canada as provided for in subdivision (m) to note 2 to this subchapter and determined by CBP to have been transshipped to evade applicable duties",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -3970,7 +3970,7 @@
    ],
    "note": "Except for products described in headings 9903.01.21, 9903.01.22, or 9903.01.23 articles the product of China and Hong Kong, as provided for in U.S. note 2(s) to this subchapter",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -3984,7 +3984,7 @@
    ],
    "note": "Except for products described in headings 9903.01.21, 9903.01.22, 9903.01.23, articles the product of China and Hong Kong, as provided for in U.S. note 2(u) to this subchapter",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -3994,7 +3994,7 @@
    "specific": false,
    "note": "Articles the product of any country, except for products described in headings 9903.01.26–9903.01.33, 9903.02.02–9903.02.91, 9903.96.01, and 9903.96.02, and except as provided for in headings 9903.01.34 and 9903.02.01, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4007,7 +4007,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Nigeria, as pro…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4020,7 +4020,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Norway or Venez…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4034,7 +4034,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Israel, Malawi,…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4073,7 +4073,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of the European Un…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4088,7 +4088,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Brunei, Japan, …",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4101,7 +4101,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of South Korea, as…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4114,7 +4114,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of India, as provi…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4127,7 +4127,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Pakistan, as pr…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4140,7 +4140,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Algeria, Nauru,…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4153,7 +4153,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Libya, Moldova,…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4167,7 +4167,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Angola, Fiji, I…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4181,7 +4181,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 10, 2025, except for products described in headings 9903.01.28–9903.01.33, except as provided for in heading 9903.01.34, and except as provided for in U.S. note 2(…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4194,7 +4194,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Thailand, as pr…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4207,7 +4207,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Bangladesh, Bot…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4221,7 +4221,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Myanmar (Burma)…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4234,7 +4234,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Vietnam, as pro…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4247,7 +4247,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Laos, as provid…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4260,7 +4260,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Cambodia, as pr…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4273,7 +4273,7 @@
    ],
    "note": "Except for products described in headings 9903.01.78-9903.01.83 and 9903.01.90, articles the product of Brazil that are entered for consumption, or withdrawn from warehouse for consumption, after 12:01 a.m. eastern daylight time 7 days after the date of the executive order, excluding the day the executive order is s…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4286,7 +4286,7 @@
    ],
    "note": "Except for products described in headings 9903.01.85-9903.01.89, articles the product of India that are entered for consumption, or withdrawn from warehouse for consumption, after 12:01 a.m. eastern daylight time on August 27, 2025, as provided for in subdivision (z) of U.S. note 2 to this subchapter [Compiler's not…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4296,7 +4296,7 @@
    "specific": false,
    "note": "Articles the product of any country determined by U.S. Customs and Border Protection to have been transshipped to evade applicable duties under section 2 of Executive Order [Insert EO number], as amended [Compiler's note: [Insert EO Number] refers to Executive Order 14326, 90 Fed. Reg. 37963.]",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4309,7 +4309,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4322,7 +4322,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4335,7 +4335,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4348,7 +4348,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4361,7 +4361,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4400,7 +4400,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4413,7 +4413,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4426,7 +4426,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4439,7 +4439,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4452,7 +4452,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4465,7 +4465,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4478,7 +4478,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4491,7 +4491,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4504,7 +4504,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4517,7 +4517,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4530,7 +4530,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4543,7 +4543,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4556,7 +4556,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4569,7 +4569,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4582,7 +4582,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4595,7 +4595,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4608,7 +4608,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4621,7 +4621,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4634,7 +4634,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4647,7 +4647,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4660,7 +4660,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4673,7 +4673,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4686,7 +4686,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4699,7 +4699,7 @@
    ],
    "note": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products d…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4712,7 +4712,7 @@
    ],
    "note": "Except for products described in headings 9903.01.30–9903.01.33, 9903.02.78, and 9903.02.81, and except as provided for in headings 9903.01.34, 9903.02.01, articles the product of South Korea, with an ad valorem (or ad valorem equivalent) rate of duty under column 1-General or column 1-Special less than 15 percent, …",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4725,7 +4725,7 @@
    ],
    "note": "Except for products described in headings 9903.01.30–9903.01.33, 9903.02.78, and 9903.02.84–9903.02.86, and except as provided for inheadings 9903.01.34 and 9903.02.01, articles the product of Switzerland, with an ad valorem (or ad valorem equivalent) rate of duty under column 1-General less than 15 percent, as prov…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4738,7 +4738,7 @@
    ],
    "note": "Except as provided in headings 9903.88.05, 9903.88.06, 9903.88.07, 9903.88.08, 9903.88.10, 9903.88.11, 9903.88.14, 9903.88.19, 9903.88.50, 9903.88.52, 9903.88.58, 9903.88.60, 9903.88.62, 9903.88.66, 9903.88.67, 9903.88.68, or 9903.88.69, articles the product of China, as provided for in U.S. note 20(a) to this subch…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4751,7 +4751,7 @@
    ],
    "note": "Except as provided in headings 9903.88.12, 9903.88.17, 9903.88.20, 9903.88.54, 9903.88.59, 9903.88.61, 9903.88.63, 9903.88.66, 9903.88.67, 9903.88.68, 9903.88.69, or 9903.88.70, articles the product of China, as provided for in U.S. note 20(c) to this subchapter and as provided for in the subheadings enumerated in U…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4764,7 +4764,7 @@
    ],
    "note": "Except as provided in headings 9903.88.13, 9903.88.18, 9903.88.33, 9903.88.34, 9903.88.35, 9903.88.36, 9903.88.37, 9903.88.38, 9903.88.40, 9903.88.41, 9903.88.43, 9903.88.45, 9903.88.46, 9903.88.48, 9903.88.56, 9903.88.64, 9903.88.66, 9903.88.67, 9903.88.68, or 9903.88.69, articles the product of China, as provided …",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4777,7 +4777,7 @@
    ],
    "note": "Except as provided in headings 9903.88.33, 9903.88.34, 9903.88.36, 9903.88.37, 9903.88.38, 9903.88.40, 9903.88.46, 9903.88.48, 9903.88.56, 9903.88.64, 9903.88.66, 9903.88.67, or 9903.88.69, articles the product of China, as provided for in U.S. note 20(g) to this subchapter and as provided for in the subheadings enu…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4790,7 +4790,7 @@
    ],
    "note": "Articles the product of China, as provided for in U.S. note 20(l) to this subchapter and as provided for in the subheadings enumerated in U.S. notes 20(f) or 20(g) to this subchapter, if exported to the United States before May 10, 2019 and entered for consumption, or withdrawn from warehouse for consumption, on or …",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4803,7 +4803,7 @@
    ],
    "note": "Except as provided in headings 9903.88.39, 9903.88.42, 9903.88.44, 9903.88.47, 9903.88.49, 9903.88.51, 9903.88.53, 9903.88.55, 9903.88.57, 9903.88.65, 9903.88.66, 9903.88.67, 9903.88.68, or 9903.88.69, articles the product of China, as provided for in U.S. note 20(r) to this subchapter and as provided for in the sub…",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   },
   {
    "kind": "additional",
@@ -4816,7 +4816,7 @@
    ],
    "note": "Articles the product of China, as provided for in U.S. note 20(t) to this subchapter and as provided for in the subheadings enumerated in U.S. note 20(u) [Compiler's note: provision suspended.]",
    "confidence": "reference",
-   "source": "USITC HTS 2026HTSRev23"
+   "source": "USITC HTS 2026HTSRev24"
   }
  ]
 }
